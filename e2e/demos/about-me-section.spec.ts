@@ -1,66 +1,38 @@
 import { test, expect } from "@playwright/test";
 
-// These specs cover page content and the classic layout; the 3D drive view
-// (the default) has its own spec in drive-view.spec.ts.
-const BASE = "http://localhost:8081/?view=classic";
-
-test.describe("About Me section demo", () => {
+test.describe("About section", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(BASE);
+    await page.goto("/");
   });
 
-  test("bio section sits between the hero and tech stack", async ({ page }) => {
+  test("sections run in order: hero, about, skills, what I do, projects, coffee, test track", async ({ page }) => {
     const order = await page.evaluate(() =>
-      Array.from(document.querySelectorAll("body > section")).map((s) => s.id),
+      Array.from(document.querySelectorAll("body > section[id], body > footer[id]")).map((s) => s.id),
     );
-    expect(order.indexOf("bio")).toBe(order.indexOf("hero") + 1);
-    expect(order.indexOf("stack")).toBe(order.indexOf("bio") + 1);
+    expect(order).toEqual(["hero", "bio", "stack", "about", "projects", "coffee", "track"]);
   });
 
-  test("renders the full prose: title, five paragraphs, four enablement bullets", async ({ page }) => {
+  test("keeps the full story: lead, three paragraphs, four things built", async ({ page }) => {
     const bio = page.locator("#bio");
-    await expect(bio.getByRole("heading", { name: "About Me" })).toBeVisible();
-    await expect(bio.locator(".bio__content > p")).toHaveCount(5);
+    await expect(bio.getByRole("heading", { name: "About me" })).toBeVisible();
+    await expect(bio.locator(".bio__lead")).toContainText("teach people how to use it");
+    await expect(bio.locator(".bio__cols p")).toHaveCount(3);
     await expect(bio.locator(".bio__list li")).toHaveCount(4);
     await expect(bio).toContainText("MCP registry");
-    await expect(bio).toContainText("idea to MVP");
+    await expect(bio).toContainText("1-on-1 coaching");
   });
 
-  test("links to votehound.com and endorsements.app open in a new tab", async ({ page }) => {
-    const bio = page.locator("#bio");
-    const votehound = bio.getByRole("link", { name: "votehound.com" });
-    const endorsements = bio.getByRole("link", { name: "endorsements.app" });
-    await expect(votehound).toHaveAttribute("href", "https://votehound.com");
-    await expect(endorsements).toHaveAttribute("href", "https://endorsements.app");
-    for (const link of [votehound, endorsements]) {
-      await expect(link).toHaveAttribute("target", "_blank");
-      await expect(link).toHaveAttribute("rel", "noopener");
-    }
-  });
-
-  test("content fades in when scrolled into view", async ({ page }) => {
-    const content = page.locator(".bio__content");
-    // Above the fold the observer hasn't fired yet.
-    await expect(content).not.toHaveClass(/visible/);
-    await content.scrollIntoViewIfNeeded();
-    await expect(content).toHaveClass(/visible/);
-    const opacity = await content.evaluate((el) => getComputedStyle(el).opacity);
-    expect(Number(opacity)).toBe(1);
-  });
-
-  test("section follows the active theme in light and dark mode", async ({ page }) => {
-    const bg = () =>
-      page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-
+  test("follows the system theme, and the toggle overrides and remembers it", async ({ page }) => {
+    const bg = () => page.locator("#bio").evaluate((el) => getComputedStyle(el).backgroundColor);
     await page.emulateMedia({ colorScheme: "light" });
-    await page.goto(BASE);
-    const lightBg = await bg();
-
+    await page.reload();
+    expect(await bg()).toBe("rgb(255, 255, 255)");
     await page.emulateMedia({ colorScheme: "dark" });
-    await page.goto(BASE);
-    const darkBg = await bg();
-
-    expect(lightBg).toBe("rgb(245, 243, 239)"); // --bg light
-    expect(darkBg).toBe("rgb(19, 19, 22)"); // --bg dark
+    await page.reload();
+    expect(await bg()).toBe("rgb(0, 0, 0)");
+    await page.getByRole("button", { name: "Dark mode" }).click();
+    expect(await bg()).toBe("rgb(255, 255, 255)");
+    await page.reload();
+    expect(await bg()).toBe("rgb(255, 255, 255)");
   });
 });

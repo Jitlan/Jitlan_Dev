@@ -1,67 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Jordan Liebling — Senior Software Engineer with 8+ years of full-stack experience and deep expertise in AI-enabled engineering workflows. TypeScript, React, Angular, Java, Spring Boot.">
-  <meta name="keywords" content="senior software engineer, staff engineer, full stack developer, AI engineering, AI workflows, TypeScript, React, Angular, Java, Spring Boot, RAG, Jordan Liebling, Jitlan">
+  <meta name="description" content="Senior applied AI engineer and developer advocate. I build and onboard AI tooling for a large IT org, and enable people to be more productive with it.">
+  <meta name="keywords" content="applied AI engineer, AI platform engineer, developer advocate, AI enablement, Claude, MCP, Azure AI Foundry, RAG, full stack developer, TypeScript, React, Angular, Jordan Liebling, Jitlan">
   <meta name="author" content="Jordan Liebling">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#f5f3ef">
+  <meta name="theme-color" content="#23a455">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Jordan Liebling — Senior Software Engineer">
-  <meta property="og:description" content="8+ years of building enterprise-scale applications, while going deep on AI-enabled engineering workflows.">
+  <meta property="og:title" content="Jordan Liebling, Senior Applied AI Engineer">
+  <meta property="og:description" content="Senior applied AI engineer and developer advocate. I build and onboard AI tooling for a large IT org, and enable people to be more productive with it.">
   <meta property="og:url" content="https://jordanliebling.dev">
   <meta property="og:site_name" content="Jitlan Dev">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://jordanliebling.dev/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Jordan Liebling — Senior Software Engineer">
+  <meta property="og:image:alt" content="Jordan Liebling, Senior Applied AI Engineer">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Jordan Liebling — Senior Software Engineer">
-  <meta name="twitter:description" content="8+ years of building enterprise-scale applications, while going deep on AI-enabled engineering workflows.">
+  <meta name="twitter:title" content="Jordan Liebling, Senior Applied AI Engineer">
+  <meta name="twitter:description" content="Senior applied AI engineer and developer advocate. I build and onboard AI tooling for a large IT org, and enable people to be more productive with it.">
   <meta name="twitter:image" content="https://jordanliebling.dev/assets/og-image.png">
-  <meta name="twitter:image:alt" content="Jordan Liebling — Senior Software Engineer">
+  <meta name="twitter:image:alt" content="Jordan Liebling, Senior Applied AI Engineer">
 
   <link rel="canonical" href="https://jordanliebling.dev">
   <link rel="icon" type="image/jpeg" href="assets/24836388.jpeg">
-  <title>Jordan Liebling | Senior Software Engineer</title>
+  <title>Jordan Liebling | Senior Applied AI Engineer</title>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
 
   <!-- Styles -->
   <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/drive.css">
 
-  <!--
-    Pick the view before first paint: the 3D drive by default, the classic
-    page for ?view=classic, a saved choice, reduced-motion, or no WebGL2.
-  -->
+  <!-- Paint and theme before first paint -->
   <script>
     (function () {
       var root = document.documentElement;
-      var view = 'drive';
+      root.classList.remove('no-js');
       try {
         var theme = localStorage.getItem('theme');
-        if (theme === 'dark' || theme === 'light') root.setAttribute('data-theme', theme);
-        else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
-
-        var asked = new URLSearchParams(location.search).get('view');
-        var saved = localStorage.getItem('jl-view');
-        if (asked === 'classic' || asked === 'drive') view = asked;
-        else if (saved === 'classic' || saved === 'drive') view = saved;
-        else if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) view = 'classic';
+        if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        root.setAttribute('data-theme', theme);
+        var paint = localStorage.getItem('paint');
+        if (/^(rubystone|riviera|speed|mint|signal)$/.test(paint)) root.setAttribute('data-paint', paint);
       } catch (e) {}
-      if (!window.WebGL2RenderingContext) view = 'classic';
-      root.setAttribute('data-view', view);
     })();
   </script>
 
@@ -73,15 +63,15 @@
     "name": "Jordan Liebling",
     "alternateName": "Jitlan",
     "url": "https://jordanliebling.dev",
-    "description": "Senior Software Engineer with 8+ years of full-stack experience specializing in AI-enabled engineering workflows, frontend architecture, and enterprise application development.",
-    "jobTitle": "Senior Software Engineer",
+    "description": "Senior applied AI engineer and developer advocate. I build and onboard AI tooling for a large IT org, and enable people to be more productive with it.",
+    "jobTitle": "Senior Applied AI Engineer",
     "knowsAbout": [
       "TypeScript", "JavaScript", "Java", "React", "Angular", "Next.js", "Vue.js",
       "Spring Boot", "Node.js", "Express", "REST APIs", "PostgreSQL", "pgvector", "Redis",
       "Azure", "Docker", "Railway", "GitHub Actions", "CI/CD", "Stripe",
       "RAG", "AI Integration", "MCP Servers", "Agentic Workflows",
       "Prompt and Harness Design", "Chunking and Reranking", "Semantic Search",
-      "Claude Code", "Claude Cowork", "Claude Design", "GitHub Copilot", "Codex", "Ollama",
+      "Claude Code", "Claude Cowork", "Claude Design", "Azure AI Foundry", "Codex", "Ollama",
       "Frontend Architecture", "Full Stack Development"
     ],
     "sameAs": [
@@ -106,330 +96,429 @@
 </head>
 <body>
 
-  <!-- Theme Toggle -->
-  <button class="theme-toggle" aria-label="Toggle dark mode">
-    <span class="theme-toggle__faces" aria-hidden="true">
-      <span class="theme-toggle__face theme-toggle__face--moon">
-        <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="12" cy="12" r="8.5" fill="currentColor"/>
-          <circle cx="8.6" cy="8.8" r="1.4" fill="rgba(0,0,0,0.22)"/>
-          <circle cx="15.2" cy="13.8" r="1.8" fill="rgba(0,0,0,0.22)"/>
-          <circle cx="9.8" cy="15.2" r="0.95" fill="rgba(0,0,0,0.22)"/>
-          <circle cx="14" cy="8.4" r="0.7" fill="rgba(0,0,0,0.22)"/>
-        </svg>
-      </span>
-      <span class="theme-toggle__face theme-toggle__face--sun">
-        <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" fill="currentColor"/>
-          <line x1="12" y1="2.2" x2="12" y2="4.8"/>
-          <line x1="12" y1="19.2" x2="12" y2="21.8"/>
-          <line x1="2.2" y1="12" x2="4.8" y2="12"/>
-          <line x1="19.2" y1="12" x2="21.8" y2="12"/>
-          <line x1="5.2" y1="5.2" x2="7" y2="7"/>
-          <line x1="17" y1="17" x2="18.8" y2="18.8"/>
-          <line x1="5.2" y1="18.8" x2="7" y2="17"/>
-          <line x1="17" y1="7" x2="18.8" y2="5.2"/>
-        </svg>
-      </span>
-    </span>
-  </button>
-
-  <!-- Stock Ticker -->
-  <div class="ticker" aria-label="Updates feed" role="marquee">
-    <div class="ticker__track"></div>
-  </div>
-
   <!-- Hero -->
   <section class="hero" id="hero">
-    <div class="hero__container">
-      <div class="hero__top">
-        <p class="hero__greeting">Hi, I'm</p>
-        <h1 class="hero__name">Jordan Liebling</h1>
-        <div class="hero__tagline">
-          <span class="hero__typed" aria-label="Senior Software Engineer. AI-enabled workflow architect."></span><span class="hero__cursor" aria-hidden="true">|</span>
+    <canvas class="flag" aria-hidden="true"></canvas>
+
+    <div class="bar">
+      <nav class="bar__links" aria-label="Sections">
+        <a href="#bio">About</a>
+        <a href="#stack">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#track">Contact</a>
+      </nav>
+      <div class="bar__spec">
+        <button class="spec-toggle" type="button" aria-expanded="false" aria-controls="paints" aria-label="Change colors">
+          <span class="swatch" aria-hidden="true"><span class="swatch__peek"></span></span>
+        </button>
+        <div class="paints" id="paints" role="group" aria-label="Choose a paint color">
+        <button class="paint" type="button" data-paint="signal" style="--chip: var(--signal)" aria-label="Signal Green" title="Signal Green" aria-pressed="false"></button>
+        <button class="paint" type="button" data-paint="rubystone" style="--chip: var(--rubystone)" aria-label="Rubystone Red" title="Rubystone Red" aria-pressed="false"></button>
+        <button class="paint" type="button" data-paint="riviera" style="--chip: var(--riviera)" aria-label="Riviera Blue" title="Riviera Blue" aria-pressed="false"></button>
+        <button class="paint" type="button" data-paint="speed" style="--chip: var(--speed)" aria-label="Speed Yellow" title="Speed Yellow" aria-pressed="false"></button>
+        <button class="paint" type="button" data-paint="mint" style="--chip: var(--mint)" aria-label="Mint Green" title="Mint Green" aria-pressed="false"></button>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" title="Dark mode" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M13 5h2a7 7 0 0 1 0 14h-2z" fill="currentColor"/>
+            <path class="beam" d="M9 6 3 5M9 10H2M9 14H2M9 18l-6 1"/>
+          </svg>
+        </button>
         </div>
       </div>
-      <div class="hero__bottom">
+    </div>
+
+    <button class="tach" type="button" aria-label="Rev counter. Press to rev."></button>
+
+    <div class="hero__copy">
+      <h1 class="hero__name" aria-label="Jordan Liebling"><span class="line">Jordan</span><span class="line">Liebling</span></h1>
+      <div class="hero__facts">
         <p class="hero__positioning">
-          8+ years building enterprise-scale applications &mdash; and over the last 2, AI-enabled
-          engineering has become my expertise.
+          Senior applied AI engineer and developer advocate. I build and onboard AI tooling for a large IT org, and enable people to be more productive with it.
         </p>
-        <p class="hero__hobbies">Coffee enthusiast. Gym regular. Gamer.</p>
-        <nav class="hero__ctas" aria-label="Social links">
-          <a href="https://github.com/Jitlan" class="btn btn--github" target="_blank" rel="noopener">
-            <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-            GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/jordan-liebling-480763120/" class="btn btn--linkedin" target="_blank" rel="noopener">
-            <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
-            LinkedIn
-          </a>
-          <a href="https://news.ycombinator.com/user?id=jliebling" class="btn btn--hn" target="_blank" rel="noopener">
-            <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h16v16H0V0zm8.2 8.9l2.9-5.5h-1.6L7.5 7.3 5.4 3.4H3.8l3 5.5v4h1.4v-4z"/></svg>
-            Hacker News
-          </a>
-          <a href="https://endorsements.app/u/jordanliebling" class="btn btn--endorse" target="_blank" rel="noopener">
-            <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M256 120c-12 0-22 10-22 22v138h-60c-16 0-26 18-16 30l82 108c8 10 24 10 32 0l82-108c10-12 0-30-16-30h-60V142c0-12-10-22-22-22z" transform="rotate(180 256 256)"/></svg>
-            Endorse me
-          </a>
+        <nav class="links" aria-label="Profiles">
+          <a href="https://github.com/Jitlan" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+          <a href="https://www.linkedin.com/in/jordan-liebling-480763120/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>LinkedIn</a>
+          <a href="https://news.ycombinator.com/user?id=jliebling" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0h16v16H0V0zm8.2 8.9l2.9-5.5h-1.6L7.5 7.3 5.4 3.4H3.8l3 5.5v4h1.4v-4z"/></svg>Hacker News</a>
+          <a href="https://endorsements.app/u/jordanliebling" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 0h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3zm5 2.8L3.9 7.4h2.9v5.6h2.4V7.4h2.9z"/></svg>Endorse me</a>
         </nav>
       </div>
     </div>
-    <div class="hero__scroll" aria-hidden="true">
-      <svg width="20" height="28" viewBox="0 0 20 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M10 4 L10 20 M4 15 L10 21 L16 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </div>
   </section>
 
-  <!-- About Me -->
+  <!-- Ticker: edit the list; main.js makes the loop -->
+  <section class="ticker" aria-label="Updates">
+    <div class="ticker__view">
+      <ul class="ticker__track">
+        <li class="ticker__item ticker__item--new"><b>New</b> Building a cloud code review agent in Azure AI Foundry</li>
+        <li class="ticker__item ticker__item--new"><b>New</b> Building a test planner that starts when the sprint does</li>
+        <li class="ticker__item">Org-wide Claude plugins that update from git commits</li>
+        <li class="ticker__item">Reduced test planning time with AI</li>
+        <li class="ticker__item"><a href="https://votehound.com" target="_blank" rel="noopener">votehound.com, for following Congress</a></li>
+        <li class="ticker__item">Initiated our switch from Copilot to Claude</li>
+        <li class="ticker__item">AI tooling for a large IT org</li>
+        <li class="ticker__item"><a href="https://endorsements.app" target="_blank" rel="noopener">endorsements.app, merit backed by real people</a></li>
+      </ul>
+    </div>
+    <button class="ticker__pause" type="button">Pause</button>
+  </section>
+
+  <!-- About -->
   <section class="bio" id="bio">
-    <div class="container">
-      <h2 class="section-title">About Me</h2>
-      <div class="bio__content">
+    <h2 class="section-title">About me</h2>
+    <p class="bio__lead">
+      I build and onboard AI tooling for my org, then teach people how to use it.
+    </p>
+    <div class="bio__cols">
+      <div>
         <p>
-          I'm a full-stack builder and the primary person driving my engineering org's AI adoption
-          and enablement. After years across different tech stacks &mdash; starting in .NET and Angular,
-          then focusing on web frontend development &mdash; AI is now what defines my work.
+          My background is full-stack: .NET and Angular to start, then years of frontend work.
+          I still ship code, but AI is now what defines my job.
         </p>
         <p>
-          A lot of it is hands-on. I test new tools and workflows to determine what's actually
-          useful versus what's just hype, and I build the guardrails so the team can move fast
-          with confidence:
+          I test new models and tools as they land, work out what's useful and what's hype, and
+          bring back what holds up. That's why I initiated our
+          switch from Copilot to Claude: it was the more effective choice, with more room to use the models people actually reach for.
         </p>
-        <ul class="bio__list">
-          <li>An <strong>MCP registry</strong> so the team can confidently use designated tools</li>
-          <li>Tailored <strong>copilot-instructions</strong> for our most active repos, keeping results predictable and consistent for everyone</li>
-          <li><strong>Agent skills and profiles</strong> (agent.md) that set our collective expectations for generated results</li>
-          <li><strong>Communicating new agentic functionality</strong> as it lands, to keep enabling the org</li>
-        </ul>
         <p>
-          I also handle the people side: suggesting process changes that make working with AI feel
-          natural, doing 1-on-1 enablement with engineers at every level, and running
-          lunch-and-learns to get everyone up to speed.
-        </p>
-        <div class="bio__afterhours">
-          <div class="bio__afterhours-sky" aria-hidden="true">
-            <span class="bio__afterhours-sun"></span>
-          </div>
-          <div class="bio__afterhours-body">
-            <p class="bio__afterhours-label">// after hours</p>
-            <p>
-              After hours, I've shipped AI-integrated products &mdash; from larger builds like
-              <a href="https://votehound.com" target="_blank" rel="noopener">votehound.com</a> to weekend
-              projects like <a href="https://endorsements.app" target="_blank" rel="noopener">endorsements.app</a>
-              &mdash; on the Claude, OpenAI, Gemini, and Voyage APIs. Those projects are where I go deep:
-              system prompt and harness design, chunking, reranking and semantic search, retry
-              strategies for failing prompts, AI feature budget controls, local code review with
-              Ollama, and Stripe integrations, all on a Node.js, React, Next.js, Railway,
-              Postgres/pgvector, and Redis stack. I'm also constantly in the tooling itself, living in
-              Claude Code, agent teams, and Claude cowork, and currently testing harnesses for locally
-              run LLMs.
-            </p>
-          </div>
-        </div>
-        <p>
-          I leverage AI to take large, full-stack projects from idea to MVP &mdash; and enable others
-          to do the same. I enjoy building and shipping real products, expanding my knowledge and
-          skills, and being a go-to resource for mentorship.
+          Then I teach it, through 1-on-1 coaching, group sessions and idea exchanges.
         </p>
       </div>
+      <ul class="bio__list">
+        <li><strong>Org-wide Claude plugins</strong> Shared skills and context that push their own updates from git commits.</li>
+        <li><strong>Company knowledge base</strong> I helped build it, and people across the company use it, support included.</li>
+        <li><strong>MCP registry</strong> Tools the team can connect to with confidence.</li>
+        <li><strong>Usage insights</strong> Tooling that shows how AI use is changing across the org.</li>
+      </ul>
     </div>
   </section>
 
-  <!-- Tech Stack & Skills -->
+  <!-- Skills -->
   <section class="stack" id="stack">
-    <div class="container">
-      <h2 class="section-title">Tech Stack &amp; Skills</h2>
-      <div class="stack__items">
-        <span class="stack__item" data-cat="lang">TypeScript</span>
-        <span class="stack__item" data-cat="lang">JavaScript</span>
-        <span class="stack__item" data-cat="lang">Java</span>
-        <span class="stack__item" data-cat="lang">SQL</span>
-        <span class="stack__item" data-cat="framework">React</span>
-        <span class="stack__item" data-cat="framework">Angular</span>
-        <span class="stack__item" data-cat="framework">Next.js</span>
-        <span class="stack__item" data-cat="framework">Vue</span>
-        <span class="stack__item" data-cat="framework">Spring Boot</span>
-        <span class="stack__item" data-cat="framework">Node.js</span>
-        <span class="stack__item" data-cat="framework">.NET</span>
-        <span class="stack__item" data-cat="db">PostgreSQL</span>
-        <span class="stack__item" data-cat="db">pgvector</span>
-        <span class="stack__item" data-cat="db">Redis</span>
-        <span class="stack__item" data-cat="infra">Docker</span>
-        <span class="stack__item" data-cat="infra">Azure</span>
-        <span class="stack__item" data-cat="infra">Railway</span>
-        <span class="stack__item" data-cat="infra">Git</span>
-        <span class="stack__item" data-cat="infra">CI/CD</span>
-        <span class="stack__item" data-cat="api">REST APIs</span>
-        <span class="stack__item" data-cat="api">Microservices</span>
-        <span class="stack__item" data-cat="api">Claude API</span>
-        <span class="stack__item" data-cat="api">OpenAI API</span>
-        <span class="stack__item" data-cat="api">Gemini API</span>
-        <span class="stack__item" data-cat="api">Voyage API</span>
-        <span class="stack__item" data-cat="api">Stripe</span>
-        <span class="stack__item" data-cat="ai">Prompt &amp; Harness Design</span>
-        <span class="stack__item" data-cat="ai">Chunking &amp; Reranking</span>
-        <span class="stack__item" data-cat="ai">Semantic Search</span>
-        <span class="stack__item" data-cat="ai">Retry Strategies</span>
-        <span class="stack__item" data-cat="ai">AI Budget Controls</span>
-        <span class="stack__item" data-cat="ai">MCP Servers</span>
-        <span class="stack__item" data-cat="ai">Agent Teams</span>
-        <span class="stack__item" data-cat="tool">Claude Code</span>
-        <span class="stack__item" data-cat="tool">Claude Cowork</span>
-        <span class="stack__item" data-cat="tool">Claude Design</span>
-        <span class="stack__item" data-cat="tool">GitHub Copilot</span>
-        <span class="stack__item" data-cat="tool">Codex</span>
-        <span class="stack__item" data-cat="tool">Ollama</span>
-        <span class="stack__item" data-cat="tool">Strapi CMS</span>
-        <span class="stack__item" data-cat="tool">Obsidian</span>
-      </div>
+    <h2 class="section-title">Skills</h2>
+    <p class="gauges__hint">Pick a gauge to see what's behind it.</p>
+    <div class="gauges"></div>
+    <div class="stack__group" id="g-lang" data-short="Code">
+      <h3>Languages and frameworks</h3>
+      <ul class="stack__items">
+        <li class="stack__item">TypeScript</li>
+        <li class="stack__item">JavaScript</li>
+        <li class="stack__item">Java</li>
+        <li class="stack__item">SQL</li>
+        <li class="stack__item">React</li>
+        <li class="stack__item">Angular</li>
+        <li class="stack__item">Next.js</li>
+        <li class="stack__item">Vue</li>
+        <li class="stack__item">Spring Boot</li>
+        <li class="stack__item">Node.js</li>
+        <li class="stack__item">.NET</li>
+      </ul>
+    </div>
+    <div class="stack__group" id="g-api" data-short="APIs">
+      <h3>APIs and services</h3>
+      <ul class="stack__items">
+        <li class="stack__item">REST APIs</li>
+        <li class="stack__item">Microservices</li>
+        <li class="stack__item">Claude API</li>
+        <li class="stack__item">OpenAI API</li>
+        <li class="stack__item">Gemini API</li>
+        <li class="stack__item">Voyage API</li>
+        <li class="stack__item">Stripe</li>
+      </ul>
+    </div>
+    <div class="stack__group" id="g-ai" data-short="AI engineering">
+      <h3>AI engineering</h3>
+      <ul class="stack__items">
+        <li class="stack__item">Prompt &amp; Harness Design</li>
+        <li class="stack__item">Chunking &amp; Reranking</li>
+        <li class="stack__item">Semantic Search</li>
+        <li class="stack__item">Retry Strategies</li>
+        <li class="stack__item">AI Budget Controls</li>
+        <li class="stack__item">MCP Servers</li>
+        <li class="stack__item">Azure AI Foundry</li>
+        <li class="stack__item">Agent Teams</li>
+      </ul>
+    </div>
+    <div class="stack__group" id="g-data" data-short="Data &amp; infra">
+      <h3>Data and infrastructure</h3>
+      <ul class="stack__items">
+        <li class="stack__item">PostgreSQL</li>
+        <li class="stack__item">pgvector</li>
+        <li class="stack__item">Redis</li>
+        <li class="stack__item">Docker</li>
+        <li class="stack__item">Azure</li>
+        <li class="stack__item">Railway</li>
+        <li class="stack__item">Git</li>
+        <li class="stack__item">CI/CD</li>
+      </ul>
+    </div>
+    <div class="stack__group" id="g-tool" data-short="Tools">
+      <h3>Daily tools</h3>
+      <ul class="stack__items">
+        <li class="stack__item">Claude Code</li>
+        <li class="stack__item">Claude Plugins &amp; Skills</li>
+        <li class="stack__item">Claude Cowork</li>
+        <li class="stack__item">Claude Design</li>
+        <li class="stack__item">Codex</li>
+        <li class="stack__item">Playwright</li>
+        <li class="stack__item">Selenium</li>
+        <li class="stack__item">Ollama</li>
+        <li class="stack__item">Strapi CMS</li>
+        <li class="stack__item">Obsidian</li>
+      </ul>
     </div>
   </section>
 
-  <!-- What I Do -->
+  <!-- What I do -->
   <section class="about" id="about">
-    <div class="container">
-      <h2 class="section-title">What I Do</h2>
-      <div class="about__grid">
-
-        <div class="about__card">
-          <div class="about__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-              <polyline points="16 18 22 12 16 6"></polyline>
-              <polyline points="8 6 2 12 8 18"></polyline>
-            </svg>
-          </div>
-          <h3>Full-Stack Engineering</h3>
-          <p>TypeScript, React, Angular, Java/Spring Boot, Node.js. Building and shipping across enterprise monorepos and greenfield MVPs alike. Primary and reliable code reviewer, focused on maintaining quality and consistency across the codebase while mentoring others along the way.</p>
-        </div>
-
-        <div class="about__card">
-          <div class="about__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"></path>
-            </svg>
-          </div>
-          <h3>AI Enablement</h3>
-          <p>Integrating Claude Code and GitHub Copilot deeply into daily development. Building skills.md files, instruction sets, and custom tooling to accelerate AI-assisted workflows. Focused on making these tools practical and repeatable &mdash; not just for myself, but to uplift the entire team.</p>
-        </div>
-
-        <div class="about__card">
-          <div class="about__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
-            </svg>
-          </div>
-          <h3>Personal R&amp;D</h3>
-          <p>Continuously evaluating new additions to my personal toolkit &mdash; agent harnesses, MCP servers, model-selection strategies, skill packs, and emerging dev workflows. Treating my own setup as a sandbox lets me form real opinions on what's worth standardizing before bringing the patterns back to the team.</p>
-        </div>
-
-      </div>
+    <h2 class="section-title">What I do</h2>
+    <div class="roles">
+      <article class="role">
+        <h3>QA Accelerated</h3>
+        <p>I brought AI into the QA process and reduced test planning time. I also showed the QA team how to drive manual testing with AI, then validate it with Selenium and Playwright scripts.</p>
+      </article>
+      <article class="role">
+        <h3>Code review</h3>
+        <p>I helped define how we review. The standards live in review.md, backed by code review skills, so Claude checks the work locally and a review agent checks it again in the cloud.</p>
+      </article>
+      <article class="role">
+        <h3>Agents in Azure AI Foundry</h3>
+        <p>In progress: our own cloud code review agent, and a test planner that gets to work when a sprint starts or something is added to it.</p>
+      </article>
+      <article class="role">
+        <h3>Frontend for the whole team</h3>
+        <p>I built skills and context that teach AI our existing components. For months that let me do the frontend work of many. I've since passed it on, so the whole team can make frontend changes by reusing what we already have.</p>
+      </article>
     </div>
   </section>
 
-  <!-- Side Projects -->
+  <!-- Side projects -->
   <section class="projects" id="projects">
-    <div class="container">
-      <h2 class="section-title">Side Projects</h2>
-      <div class="projects__grid">
+    <div class="night">
+      <svg class="night__aurora" viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#3fd6b0" d="M0 190 Q300 60 640 150 T1240 110 T1600 40 L1600 130 Q1420 190 1240 200 T640 235 T0 285 Z"/><path fill="#8b5cf0" d="M0 285 Q320 190 640 235 T1240 200 T1600 130 L1600 185 Q1420 250 1240 255 T640 290 T0 340 Z"/></svg>
+      <div class="night__moon" aria-hidden="true"></div>
+      <div class="night__layer night__layer--far" aria-hidden="true"></div>
+      <div class="night__layer night__layer--mid" aria-hidden="true"></div>
+      <div class="night__layer night__layer--near" aria-hidden="true"></div>
+      <svg class="walker" viewBox="0 0 280 330" role="img" aria-label="Someone out for a walk on a snowy night">
+      <g class="staff" transform="translate(20 0)">
+        <path fill="#7a3b22" d="M224 44 h10 v254 h-10 Z"/>
+        <path fill="#f6e6cc" d="M229 62 Q196 50 204 10 Q212 40 229 42 Q246 40 254 10 Q262 50 229 62 Z"/>
+        <circle cx="229" cy="22" r="13" fill="#5fe0ff"/><path fill="#fff" d="M232 11 L222 25 h6 L225 34 L236 20 h-6 Z"/>
+        <path fill="#c2185a" d="M224 66 L208 104 L220 98 L224 112 Z"/><path fill="#ffcb05" d="M234 66 L248 98 L238 94 L234 108 Z"/>
+      </g>
+      <path fill="#3b7f2c" d="M150 122 Q188 130 202 150 L246 152 Q260 156 258 168 Q256 178 242 176 L190 176 Q160 168 144 146 Z"/>
+      <g class="leg leg--far"><path fill="#3b7f2c" d="M96 208 L144 208 L139 262 Q120 274 101 262 Z"/>
+        <g class="shin"><path fill="#5a2430" d="M101 254 Q120 244 139 254 L136 300 L103 300 Z"/><path fill="#f6e6cc" d="M101 270 h37 v7 h-37 Z M103 285 h34 v7 h-34 Z"/><path fill="#2b0f1c" d="M101 298 L137 298 L160 310 Q164 322 154 322 L101 322 Z"/></g></g>
+      <g class="leg leg--near"><path fill="#5cab3c" d="M96 208 L144 208 L139 262 Q120 274 101 262 Z"/>
+        <g class="shin"><path fill="#8a3b23" d="M101 254 Q120 244 139 254 L136 300 L103 300 Z"/><path fill="#f6e6cc" d="M101 270 h37 v7 h-37 Z M103 285 h34 v7 h-34 Z"/><path fill="#4a1c26" d="M101 298 L137 298 L160 310 Q164 322 154 322 L101 322 Z"/></g></g>
+      <path fill="#d9d4e6" d="M92 92 Q58 118 60 186 L48 236 L68 224 L74 246 L90 222 L112 232 L116 110 Z"/>
+      <path fill="#5cab3c" d="M94 214 C70 176 70 124 102 96 C132 74 176 86 184 120 C192 154 182 190 166 214 Z"/>
+      <path fill="#3b7f2c" d="M152 138 Q172 146 185 134 Q186 146 182 156 Q166 160 152 150 Z"/>
+      <path fill="#8a3b23" d="M98 100 L118 88 L174 196 L156 208 Z"/>
+      <path fill="#0070de" d="M86 200 L172 200 L182 264 L158 250 L134 276 L110 252 L84 264 Z"/>
+      <path fill="#ffcb05" d="M180 252 L182 264 L158 250 L134 276 L110 252 L84 264 L85 252 L110 240 L134 263 L158 238 Z"/>
+      <path fill="#4a1c26" d="M84 192 H174 V210 H84 Z"/>
+      <path fill="#f6e6cc" d="M134 188 q15 0 15 14 q0 8 -6 10 v6 h-18 v-6 q-6 -2 -6 -10 q0 -14 15 -14 Z"/><path fill="#4a1c26" d="M124 200 h7 v7 h-7 Z M137 200 h7 v7 h-7 Z"/>
+      <path fill="#5cab3c" d="M160 74 C164 50 204 46 216 64 L219 78 L232 91 L222 98 L233 108 C236 128 214 136 194 134 C168 132 154 106 160 74 Z"/>
+      <path fill="#3b7f2c" d="M222 98 L233 108 Q234 116 230 122 Q214 122 198 112 L200 106 Z"/>
+      <path fill="#f6e6cc" d="M212 114 Q209 96 219 84 Q229 100 224 116 Z"/>
+      <path fill="#2b0f1c" d="M194 74 L218 82 L217 88 L194 82 Z"/><path fill="#ffcb05" d="M203 83 L216 87 L206 91 Z"/>
+      <path fill="#2b0f1c" d="M194 130 Q206 138 222 131 L212 164 Q200 160 194 130 Z"/><path fill="#ffcb05" d="M201 146 h15 v7 h-14 Z"/>
+      <path fill="#d9d4e6" d="M146 118 C138 66 150 38 178 34 L186 12 L200 36 L226 48 L246 62 L238 72 L214 68 L190 68 C176 72 174 96 172 124 Z"/>
+      <path fill="#a9a2c2" d="M146 118 C138 66 150 38 178 34 C160 52 158 88 160 122 Z M186 12 L200 36 L188 38 Z"/>
+      <path fill="#2b0f1c" d="M238 58 L247 62 L240 69 Z M208 50 L219 55 L209 58 Z"/>
+      <path fill="#f6e6cc" d="M216 68 L222 78 L226 69 Z M230 70 L234 79 L238 71 Z"/>
+      <path fill="#5cab3c" d="M178 88 L140 70 L172 106 Z"/><circle cx="152" cy="82" r="6" fill="none" stroke="#ffcb05" stroke-width="4"/>
+      <g class="arm"><path fill="#5cab3c" d="M94 124 Q118 108 138 126 L140 166 L160 198 L138 212 L110 178 Z"/>
+        <path fill="#4a1c26" d="M112 168 L140 160 L158 190 L134 206 Z"/><path fill="#ffcb05" d="M129 198 L154 183 L159 191 L134 207 Z"/>
+        <path fill="#5cab3c" d="M136 206 L160 192 Q176 198 174 212 Q170 226 154 226 Q138 224 136 206 Z"/><path fill="#3b7f2c" d="M154 212 L173 206 L174 212 L156 219 Z"/></g>
+      <path fill="#f6e6cc" d="M84 104 Q60 88 62 58 Q80 72 100 94 Z M104 92 Q92 66 104 42 Q116 66 122 92 Z M126 96 Q132 72 150 62 Q148 86 142 106 Z"/>
+      <path fill="#0070de" d="M72 134 C70 98 98 82 122 86 C146 90 156 108 152 136 L132 128 L114 142 L94 130 Z"/>
+      <path fill="#004f9e" d="M72 134 L94 130 L114 142 L132 128 L152 136 L151 146 L132 139 L114 153 L93 141 L73 145 Z"/><circle cx="114" cy="112" r="10" fill="#ffcb05"/>
+    </svg>
+      <div class="night__layer night__layer--front" aria-hidden="true"></div>
+      <div class="night__snow" aria-hidden="true"></div>
+      <h2 class="section-title">After hours</h2>
+      <button class="night__pause" type="button">Pause</button>
+    </div>
+    <div class="projects__intro">
+        <p class="projects__lead">Gaming, movies, restaurants, coffee and the gym.</p>
+        <p>
+          I also build AI products of my own on the Claude, OpenAI, Gemini and Voyage APIs. VoteHound is
+          the big one. Endorsements started as a weekend project.
+        </p>
+        <p>
+          They're where I go deep: agent harnesses, semantic search with reranking, retries for
+          failing prompts, and keeping AI features on a budget. What works comes back to the team.
+        </p>
+    </div>
 
-        <a href="https://votehound.com" target="_blank" rel="noopener" class="project-card">
-          <div class="project-card__preview">
-            <img src="assets/votehound-preview.png" alt="VoteHound preview" loading="lazy">
-          </div>
-          <div class="project-card__info">
-            <h3>VoteHound</h3>
-            <p>Real-time congressional activity tracker. Aggregates votes, bills, and legislator data into a clean, searchable interface.</p>
-            <span class="project-card__link">votehound.com &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://endorsements.app" target="_blank" rel="noopener" class="project-card">
-          <div class="project-card__preview">
-            <img src="assets/endorsements-preview.png" alt="Endorsements preview" loading="lazy">
-          </div>
-          <div class="project-card__info">
-            <h3>Endorsements</h3>
-            <p>Merit backed by real people. Thank and recommend colleagues with endorsements tied to a verified professional identity and validated by an AI agent before going public &mdash; built for the AI-slop era.</p>
-            <span class="project-card__link">endorsements.app &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://github.com/Jitlan/sysmon" target="_blank" rel="noopener" class="project-card">
-          <div class="project-card__preview">
-            <img src="assets/sysmon-preview.png" alt="Sysmon preview" loading="lazy">
-          </div>
-          <div class="project-card__info">
-            <h3>Sysmon</h3>
-            <p>Lightweight system performance monitor built for keeping tabs on resource usage while running multiple iTerm/tmux terminals with Claude agent teams.</p>
-            <span class="project-card__link">github.com/Jitlan/sysmon &rarr;</span>
-          </div>
-        </a>
-
+    <a href="https://votehound.com" target="_blank" rel="noopener" class="project-card" style="--panel: var(--riviera); --fit: 10.7">
+      <div class="lightbar" aria-hidden="true"></div>
+      <h3>VoteHound</h3>
+      <div class="project-card__row">
+        <div class="project-card__info">
+          <p>Follows the bills, votes, members and committees of the U.S. Congress, from primary records and updated daily. An AI agent harness helps people who track legislation for a living make sense of it.</p>
+          <span class="project-card__link">votehound.com</span>
+        </div>
+        <div class="project-card__preview">
+          <img src="assets/votehound-preview.png" width="1800" height="986" alt="VoteHound screenshot" loading="lazy">
+        </div>
       </div>
+    </a>
+
+    <a href="https://endorsements.app" target="_blank" rel="noopener" class="project-card" style="--panel: var(--speed); --fit: 7.8">
+      <div class="lightbar" aria-hidden="true"></div>
+      <h3>Endorsements</h3>
+      <div class="project-card__row">
+        <div class="project-card__info">
+          <p>Merit backed by real people. Thank and recommend colleagues with endorsements tied to a verified professional identity and validated by an AI agent before going public &mdash; built for the AI-slop era.</p>
+          <span class="project-card__link">endorsements.app</span>
+        </div>
+        <div class="project-card__preview">
+          <img src="assets/endorsements-preview.png" width="1200" height="630" alt="Endorsements screenshot" loading="lazy">
+        </div>
+      </div>
+    </a>
+
+    <a href="https://github.com/Jitlan/sysmon" target="_blank" rel="noopener" class="project-card" style="--panel: var(--mint); --fit: 14.8">
+      <div class="lightbar" aria-hidden="true"></div>
+      <h3>Sysmon</h3>
+      <div class="project-card__row">
+        <div class="project-card__info">
+          <p>Lightweight system performance monitor built for keeping tabs on resource usage while running multiple iTerm/tmux terminals with Claude agent teams.</p>
+          <span class="project-card__link">github.com/Jitlan/sysmon</span>
+        </div>
+        <div class="project-card__preview">
+          <img src="assets/sysmon-preview.png" width="1574" height="1200" alt="Sysmon screenshot" loading="lazy">
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <!-- Coffee -->
+  <section class="coffee" id="coffee">
+    <svg class="coffee__counter" viewBox="0 0 940 640" role="img" aria-label="Drawing of a coffee counter: espresso machine, grinder, gooseneck kettle, pour-over dripper and an iced espresso drink">
+      <!-- counter -->
+      <path fill="#f6e6cc" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M12 484 H928 V566 H12 Z"/>
+      <path fill="#8a3b23" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M12 566 H928 V622 H12 Z"/>
+      <!-- Profitec Go -->
+      <g stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path fill="#fff" d="M96 138 V112 H138 V138 Z M150 138 V112 H192 V138 Z M204 138 V112 H246 V138 Z"/>
+        <path fill="none" d="M52 150 V130 H318 V150"/>
+        <path fill="#aebac4" d="M66 290 H304 V470 H66 Z"/>
+        <path fill="#e8eef3" d="M44 150 H326 V296 H44 Z"/>
+        <path fill="#c9d3dc" d="M44 262 H326 V296 H44 Z"/>
+        <path fill="#000" d="M66 188 H128 V222 H66 Z"/>
+        <circle cx="185" cy="206" r="35" fill="#fff"/>
+        <path fill="none" d="M185 206 L203 187"/>
+        <circle cx="284" cy="206" r="21" fill="#1c1c1c"/>
+        <path fill="none" stroke="#fff" d="M284 206 V192"/>
+        <path fill="#aebac4" d="M150 296 H220 V322 H150 Z"/>
+        <path fill="#e8eef3" d="M142 322 H228 V346 H142 Z"/>
+        <path fill="#1c1c1c" d="M142 326 L72 340 Q60 344 63 354 Q67 363 79 360 L142 344 Z"/>
+        <path fill="#e8eef3" d="M170 346 H200 V360 L212 374 H200 L185 362 L170 374 H158 L170 360 Z"/>
+        <path fill="none" stroke-width="13" d="M284 296 V336 Q284 356 292 376 L302 408"/><path fill="none" stroke="#e8eef3" stroke-width="5" d="M284 298 V336 Q284 356 292 376 L302 408"/>
+        <path fill="#fff" d="M154 398 H216 L208 446 H162 Z"/><path fill="none" d="M214 408 Q236 408 232 424 Q228 436 210 434"/>
+        <path fill="#1c1c1c" d="M44 448 H326 V506 H44 Z"/>
+        <path fill="none" stroke="#aebac4" stroke-width="4" d="M62 462 H308"/>
+      </g>
+      <path stroke="#7a3514" stroke-width="5" d="M164 378 V396 M206 378 V396"/>
+      <path stroke="#ff4b1f" stroke-width="6" fill="none" d="M78 205 H90 M97 205 H109 M116 199 v1"/>
+      <!-- Timemore 078S -->
+      <g stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path fill="#1c1c1c" d="M372 488 H500 V506 H372 Z"/>
+        <path fill="#3a3a3a" d="M462 330 H486 V488 H462 Z"/>
+        <path fill="#dff3f8" d="M396 156 H474 L464 206 H406 Z"/>
+        <path fill="#1c1c1c" d="M390 142 H480 V158 H390 Z"/>
+        <clipPath id="hopper"><path d="M399 158 H471 L462 204 H408 Z"/></clipPath>
+        <g clip-path="url(#hopper)"><path class="beans" fill="#7a3514" stroke="none" d="M396 180 H474 V210 H396 Z"/></g>
+        <path fill="#fff" d="M388 206 H482 V350 H388 Z"/>
+        <path fill="#1c1c1c" d="M388 256 H482 V294 H388 Z"/>
+        <path fill="#1c1c1c" d="M412 350 H452 L446 378 H418 Z"/>
+        <path class="pour" fill="none" stroke="#5a2410" stroke-width="9" stroke-linecap="butt" stroke-dasharray="5 6" d="M432 380 V424"/>
+        <path class="grounds" fill="#5a2410" stroke-width="4" d="M407 446 V424 Q432 386 457 424 V446 Z"/>
+        <path fill="#c9d3dc" d="M404 420 H460 V488 H404 Z"/>
+        <circle class="grind" cx="435" cy="325" r="9" fill="#ff4b1f"/>
+        <circle class="grind-hit" cx="435" cy="325" r="25" fill="transparent" stroke="none"/>
+      </g>
+      <path d="M402 268 v14" stroke="#fff" stroke-width="3"/><path d="M413 268 v8" stroke="#fff" stroke-width="3"/><path d="M424 268 v14" stroke="#fff" stroke-width="3"/><path d="M435 268 v8" stroke="#fff" stroke-width="3"/><path d="M446 268 v14" stroke="#fff" stroke-width="3"/><path d="M457 268 v8" stroke="#fff" stroke-width="3"/><path d="M468 268 v14" stroke="#fff" stroke-width="3"/>
+      <!-- Fellow Stagg EKG -->
+      <g stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path fill="none" stroke-width="19" d="M592 446 Q548 440 556 392 Q562 350 534 346"/>
+        <path fill="none" stroke="#3a3a3a" stroke-width="9" d="M592 446 Q548 440 556 392 Q562 350 534 346"/>
+        <path fill="none" stroke-width="21" d="M676 382 H732 Q744 382 743 396 L738 440"/>
+        <path fill="none" stroke="#3a3a3a" stroke-width="11" d="M676 382 H732 Q744 382 743 396 L738 440"/>
+        <path fill="#1c1c1c" d="M596 368 H682 L700 466 H578 Z"/>
+        <path fill="#3a3a3a" d="M604 352 H674 L682 368 H596 Z M630 336 H648 V352 H630 Z"/>
+        <path fill="#1c1c1c" d="M566 470 H730 V506 H566 Z"/>
+        <circle cx="708" cy="488" r="10" fill="#c9d3dc"/>
+      </g>
+      <path fill="#fff" d="M582 478 H640 V498 H582 Z"/><path stroke="#000" stroke-width="4" d="M591 488 h10 M607 488 h10 M623 488 h8"/>
+      <path stroke="#fff" stroke-width="5" stroke-linecap="round" d="M612 388 L604 440"/>
+      <!-- Hario V60 -->
+      <g stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path fill="#dff3f8" d="M800 392 H872 L902 474 Q906 506 884 506 H788 Q766 506 770 474 Z"/>
+        <path fill="#5a2410" stroke="none" d="M779 462 H893 L899 478 Q901 503 884 503 H788 Q771 503 773 478 Z"/>
+        <path fill="#fff" d="M770 262 L902 262 L886 286 H786 Z"/>
+        <path fill="none" stroke-width="17" d="M890 306 Q924 300 920 326 Q914 346 876 344"/><path fill="none" stroke="#c2185a" stroke-width="7" d="M890 306 Q924 300 920 326 Q914 346 876 344"/>
+        <path fill="#c2185a" d="M768 284 H904 L854 374 H818 Z"/>
+        <path fill="none" stroke="#fff" stroke-width="4" d="M798 294 Q802 330 826 364 M828 294 Q828 330 838 364 M860 294 Q856 330 850 360"/>
+        <path fill="#c2185a" d="M788 374 H884 V392 H788 Z"/>
+      </g>
+      <!-- iced ginger beer double shot -->
+      <g stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path fill="#dff3f8" d="M316 418 H390 L382 548 H324 Z"/>
+        <path fill="#ffcb05" stroke="none" d="M322 484 H384 L380 545 H326 Z"/>
+        <path fill="#5a2410" stroke="none" d="M320 440 H386 L383 484 H322 Z"/>
+        <path fill="#fff" stroke-width="4" d="M330 432 L350 428 L354 448 L334 452 Z M358 446 L376 450 L372 469 L354 464 Z M334 470 L352 474 L348 492 L330 488 Z"/>
+        <path fill="none" d="M316 418 H390 L382 548 H324 Z"/>
+        <path fill="none" stroke="#c2185a" stroke-width="8" d="M364 430 L382 380"/>
+      </g>
+    </svg>
+    <div>
+      <h2 class="section-title">Coffee enthusiast</h2>
+      <dl class="coffee__gear">
+        <div><dt>Espresso machine</dt><dd>Profitec Go</dd></div>
+        <div><dt>Grinder</dt><dd>Timemore 078S</dd></div>
+        <div><dt>Kettle</dt><dd>Fellow Stagg EKG</dd></div>
+        <div><dt>Pour-over</dt><dd>Hario V60</dd></div>
+      </dl>
+      <p>Currently enjoying funky light-medium roasts, and experimenting with espresso drinks like an iced ginger beer double shot.</p>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer__container">
-      <nav class="footer__links" aria-label="Footer links">
-        <a href="https://github.com/Jitlan" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/jordan-liebling-480763120/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://news.ycombinator.com/user?id=jliebling" target="_blank" rel="noopener">Hacker News</a>
-      </nav>
-      <p class="footer__copy">&copy; 2026 Jordan Liebling</p>
-      <p class="footer__built">And yes, I built this with <a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" rel="noopener">Claude Code</a>.</p>
+  <!-- Closing: the site as a test track -->
+  <footer class="track" id="track">
+    <canvas class="flag" aria-hidden="true"></canvas>
+    <h2 class="section-title">This site is my test track</h2>
+    <div class="track__body">
+      <div class="track__copy">
+        <p>
+          I frequently use this portfolio to test what new models can do. When one comes out, I
+          hand it the keys and see how far it gets, which is why the site keeps changing.
+        </p>
+        <p>
+          This version was built with
+          <a href="https://docs.anthropic.com/en/docs/claude-code/overview" target="_blank" rel="noopener">Claude Code</a>, running Claude Opus 5.6.
+        </p>
+      </div>
+      <ol class="laps" aria-label="Recent versions of this site">
+        <li>Software engineering license card <time datetime="2026-02">Feb 2026</time></li>
+        <li>Clean professional page <time datetime="2026-03">Mar 2026</time></li>
+        <li>3D autumn drive with a café at the end <time datetime="2026-11">Nov 2026</time></li>
+        <li>Checkered flag and fresh paint <time datetime="2026-12">Dec 2026</time></li>
+      </ol>
     </div>
+    <nav class="links" aria-label="Contact links">
+          <a href="https://github.com/Jitlan" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+          <a href="https://www.linkedin.com/in/jordan-liebling-480763120/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>LinkedIn</a>
+          <a href="https://news.ycombinator.com/user?id=jliebling" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0h16v16H0V0zm8.2 8.9l2.9-5.5h-1.6L7.5 7.3 5.4 3.4H3.8l3 5.5v4h1.4v-4z"/></svg>Hacker News</a>
+          <a href="https://endorsements.app/u/jordanliebling" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 0h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3zm5 2.8L3.9 7.4h2.9v5.6h2.4V7.4h2.9z"/></svg>Endorse me</a>
+    </nav>
+    <p class="track__legal">&copy; 2026 Jordan Liebling. A fan of Porsche, not affiliated with it.</p>
   </footer>
 
-  <!-- Screen-reader content -->
-  <section class="sr-only" aria-label="Professional summary">
-    <h2>Jordan Liebling — Senior Software Engineer</h2>
-    <p>
-      Jordan Liebling is a Senior Software Engineer with 8+ years of experience building
-      production web systems across enterprise and startup environments. Specializing in
-      full-stack development with TypeScript, React, Angular, Java/Spring Boot, and Node.js,
-      Jordan has spent the last two years going deep on AI-enabled engineering workflows.
-    </p>
-    <p>
-      Key achievements include building a RAG application that reduced subject-matter-expert
-      interruptions by approximately 30%, championing internal AI tooling adoption (GitHub
-      Copilot, MCP servers) that drove a measured 20%+ increase in developer productivity,
-      and serving as architectural gatekeeper for an enterprise-scale Angular monorepo with
-      100+ pull requests reviewed annually.
-    </p>
-    <p>
-      Technical expertise spans TypeScript, JavaScript, Java, React, Angular, Next.js, Vue.js,
-      Spring Boot, Node.js, Express, PostgreSQL, Redis, Azure, Docker, and GitHub Actions.
-    </p>
-    <p>
-      Current focus areas include agent harness design, token-budget management, and model
-      selection for production agentic systems; deploying coordinated multi-agent teams via
-      Claude Code remote-control mode; building AI tools for research and discovery workflows;
-      and evaluating which Scrum ceremonies still earn their keep in an AI-assisted engineering
-      practice. Treats his personal stack as a sandbox for AI tooling, harnesses, MCP servers,
-      and skill packs &mdash; forming opinions on what's worth standardizing before bringing
-      patterns back to the team.
-    </p>
-    <p>
-      Side projects include <a href="https://votehound.com">VoteHound</a>, a real-time
-      congressional activity tracker; <a href="https://endorsements.app">Endorsements.app</a>,
-      a verified-identity professional endorsement platform built for the AI-slop era;
-      and <a href="https://github.com/Jitlan/sysmon">Sysmon</a>, a lightweight system
-      performance monitor for multi-agent terminal workflows.
-    </p>
-    <p>
-      Open to connecting with recruiters, engineering leaders, and fellow practitioners
-      working on AI-enabled developer tooling, agentic systems, or applied research.
-      Reach out on <a href="https://www.linkedin.com/in/jordan-liebling-480763120/">LinkedIn</a>.
-    </p>
-  </section>
-
   <script src="js/main.js"></script>
-  <!-- If the drive module can't load at all, the classic page is still right here. -->
-  <script type="module" src="js/drive/main.js" onerror="document.documentElement.setAttribute('data-view','classic')"></script>
 </body>
 </html>
