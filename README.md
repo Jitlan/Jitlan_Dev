@@ -7,7 +7,7 @@ Static site (plain HTML/CSS/JS, no build step). Everything served lives in `dist
 ## How it works
 
 A checkered flag, Paint-to-Sample colours (Signal Green by default), coffee, and a
-walk in the snow after hours. No libraries.
+walk in the snow after hours. Pressing the rev counter starts a race. No libraries.
 
 ```
 dist/
@@ -23,8 +23,20 @@ dist/
                     6 pausing the night walk (the walk itself is CSS)
                     7 drive-by headings: a little 911 uncovers each one
                     8 light bars on the project panels
+  js/race/        the racing game, loaded only when someone opens it:
+                    main.js     the dialog, input, cameras and game loop
+                    track.js    the figure eight (POINTS is the layout)
+                    sim.js      driving, rivals, laps; no drawing, so it runs headless
+                    render.js   WebGL2: the pixel view and the 3D view
+                    models.js   the 911, trees and circuit, built in code
+                    textures.js textures and skies, drawn in code
+                    hud.js      pixel cockpit and status bar; 3D view's dial and map
+                    sound.js    engine and tyres (off until asked for)
 ```
 
+- **Race:** opens from the rev counter, or from the crossed flags on phones. First person is
+  low-resolution with flat sprites; third person is full 3D. The player's car takes the chosen
+  paint, and dark mode moves the 3D race to dusk.
 - **Skills:** edit the `.stack__group` lists in `index.html`; the gauges add a tick per item.
 - **Projects:** `--panel` is the paint, `--fit` is the name's size as a % of the content width (tune it so the
   name fills the width).
