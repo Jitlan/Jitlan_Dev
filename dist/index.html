@@ -127,7 +127,18 @@
       </div>
     </div>
 
-    <button class="tach" type="button" aria-label="Rev counter. Press to rev."></button>
+    <button class="tach" type="button" aria-label="Rev counter. Press to race." title="Race"></button>
+    <!-- phones have no dial, so they get the flags -->
+    <button class="race-flags" type="button" aria-label="Race" title="Race">
+      <svg viewBox="0 0 40 32" aria-hidden="true">
+        <g id="race-flag">
+          <path d="M11 2.4 31 29" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+          <path fill="#fff" d="M11.5 3.0L10.1 5.1L8.1 6.3L5.5 6.3L2.7 6.2L0.6 7.0L9.8 18.6L11.9 17.8L14.7 17.9L17.3 17.9L19.3 16.7L20.7 14.6z"/>
+          <path d="M8.9 6.0L4.5 6.2L7.6 10.1L11.9 9.9zM14.6 6.9L11.9 9.9L15.0 13.8L17.6 10.7zM7.6 10.1L3.6 10.8L6.7 14.7L10.7 13.9zM15.0 13.8L10.7 13.9L13.7 17.8L18.1 17.6z"/>
+        </g>
+        <use href="#race-flag" transform="matrix(-1 0 0 1 40 0)"/>
+      </svg>
+    </button>
 
     <div class="hero__copy">
       <h1 class="hero__name" aria-label="Jordan Liebling"><span class="line">Jordan</span><span class="line">Liebling</span></h1>

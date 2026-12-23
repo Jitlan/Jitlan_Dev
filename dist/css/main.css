@@ -548,6 +548,121 @@ ul, ol { list-style: none; }
 .track .links { margin-top: clamp(2.5rem, 6vw, 5rem); }
 .track__legal { margin-top: 2rem; font-size: 1rem; }
 
+/* --- The race (js/race/) ------------------------------------------------- */
+.race-flags { display: none; }
+.is-racing { overflow: hidden; }
+.race {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: var(--black);
+  color: var(--white);
+  overflow: hidden;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.race::backdrop { background: var(--black); }
+.race button { touch-action: manipulation; }
+.race__view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+.race[data-view="first"] .race__view { image-rendering: pixelated; }
+
+.race__tools { position: absolute; z-index: 3; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); display: flex; background: var(--black); border-radius: 999px; padding: 0 0.5rem; }
+.race__tools button { min-height: 44px; padding: 0 0.7rem; font-size: 1rem; font-weight: 500; white-space: nowrap; }
+.race__tools button:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+.race__tools button:focus-visible { outline-offset: -6px; }
+.race:is([data-state="menu"], [data-state="broken"]) .race__tools button:not([data-do="close"]) { display: none; }
+
+.race__panel {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem) var(--gutter) max(clamp(1.25rem, 3vw, 2.5rem), env(safe-area-inset-bottom));
+  background: var(--paint);
+  color: var(--on-paint);
+}
+.race__panel::before {     /* a strip of checks along the top edge */
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 100%;
+  height: clamp(14px, 2.4vw, 26px);
+  background: conic-gradient(#000 25%, #fff 0 50%, #000 0 75%, #fff 0) 0 0 / clamp(14px, 2.4vw, 26px) clamp(14px, 2.4vw, 26px);
+}
+.race[data-state="racing"] .race__panel { display: none; }
+.race__title { font-family: var(--display); font-variation-settings: 'wdth' 140; font-weight: 900; font-size: clamp(2rem, 6vw, 5rem); line-height: 0.95; letter-spacing: -0.035em; }
+.race__text { margin-top: 0.5rem; font-size: clamp(1.1rem, 1.6vw, 1.4rem); font-weight: 500; }
+.race__text:empty { display: none; }
+.race__choices { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+.race__choices button, .race__resume { min-height: 46px; padding: 0.8rem 1.3rem; background: var(--black); color: var(--white); text-align: left; line-height: 1.25; }
+.race__choices button:hover, .race__resume:hover { background: var(--white); color: var(--black); }
+.race__choices b { display: block; font-size: 1.25rem; font-weight: 600; }
+.race__resume { display: none; margin-top: 1.25rem; font-weight: 600; }
+.race[data-state="paused"] .race__resume { display: block; }
+.race:is([data-state="paused"], [data-state="broken"]) .race__choices, .race[data-state="broken"] .race__help { display: none; }
+.race__help { margin-top: 1.1rem; font-size: 1rem; font-weight: 500; }
+.race__help kbd { display: inline-block; min-width: 1.7em; margin-left: 0.6em; padding: 0 0.4em; font: inherit; font-weight: 600; text-align: center; border: 2px solid currentColor; }
+.race__help kbd:first-child, .race__help kbd + kbd { margin-left: 0; }
+.race__help--touch, .race.has-touch .race__help--keys { display: none; }
+.race.has-touch .race__help--touch { display: block; }
+
+/* third person's instruments */
+.race__board, .race__message { pointer-events: none; }
+.race:is([data-view="first"], [data-state="menu"], [data-state="finished"], [data-state="broken"]) .race__board { display: none; }
+.race__facts { position: absolute; top: calc(max(12px, env(safe-area-inset-top)) + 60px); left: max(12px, env(safe-area-inset-left)); display: grid; gap: 4px; }
+.race__facts div { display: flex; align-items: baseline; justify-content: space-between; gap: 0.9rem; min-width: 9.5rem; padding: 0.25rem 0.75rem; background: var(--black); }
+.race__facts dt { font-size: 1rem; font-weight: 500; }
+.race__facts dd { font-family: var(--display); font-variation-settings: 'wdth' 105; font-weight: 800; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.race__map { position: absolute; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); width: clamp(120px, 17vw, 230px); padding: 0.4rem; background: var(--black); }
+.race__road { fill: none; stroke: #6a6a72; stroke-width: 5; stroke-linejoin: round; }
+.race__road--edge { stroke: #000; stroke-width: 10; }
+.race__dial { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); width: clamp(140px, 18vw, 250px); }
+.race[data-state="paused"] .race__dial, .race[data-state="finished"] [data-do="pause"] { display: none; }
+.race__rim { fill: var(--paint); }
+.race__unit { font-weight: 600; font-size: 20px; fill: #fff; text-anchor: middle; }
+.race__message {
+  position: absolute; top: 24%; left: 0; right: 0;
+  text-align: center;
+  font-family: var(--display); font-variation-settings: 'wdth' 140; font-weight: 900; font-size: clamp(2.6rem, 10vw, 8rem); line-height: 1; letter-spacing: -0.03em;
+  text-shadow: 0 0.05em 0 var(--black), 0 0 0.12em var(--black);
+}
+.race[data-view="first"] .race__message { opacity: 0; }     /* the cockpit draws its own */
+
+/* thumbs */
+.race__pads { display: none; }
+.race.has-touch[data-state="racing"] .race__pads { display: contents; }
+.race__pads button {
+  position: absolute; z-index: 2; bottom: max(16px, env(safe-area-inset-bottom));
+  display: grid; place-items: center;
+  width: 76px; height: 76px;
+  background: rgb(0 0 0 / 0.7); color: var(--white); border: 3px solid var(--white); border-radius: 50%;
+  font-weight: 600; touch-action: none; -webkit-touch-callout: none;
+}
+.race__pads button.is-down { background: var(--paint); color: var(--on-paint); }
+.race__pads svg { width: 34px; height: 34px; fill: currentColor; pointer-events: none; }
+.race__pads [data-pad="left"] { left: max(14px, env(safe-area-inset-left)); }
+.race__pads [data-pad="right"] { left: calc(max(14px, env(safe-area-inset-left)) + 88px); }
+.race__pads [data-pad="brake"] { right: calc(max(14px, env(safe-area-inset-right)) + 88px); }
+.race__pads [data-pad="gas"] { right: max(14px, env(safe-area-inset-right)); }
+.race.has-touch .race__dial { right: max(12px, env(safe-area-inset-right)); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 86px); width: 116px; }
+@media (orientation: portrait) {
+  /* the picture sits above the thumbs, not under them */
+  .race.has-touch[data-state="racing"] .race__view { height: calc(100% - 116px - env(safe-area-inset-bottom)); }
+  .race.has-touch .race__dial { bottom: calc(126px + env(safe-area-inset-bottom)); }
+  .race__map { top: calc(max(12px, env(safe-area-inset-top)) + 60px); }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  .race__help { display: none !important; }
+}
+@media (orientation: landscape) {
+  .race.has-touch[data-view="first"] .race__pads button { bottom: 19vh; }
+}
+
 /* --- Wider screens ------------------------------------------------------- */
 @media (min-width: 860px) {
   .bio__cols, .projects__intro, .track__body { grid-template-columns: 1fr 1fr; }
@@ -564,6 +679,23 @@ ul, ol { list-style: none; }
 /* --- Phones -------------------------------------------------------------- */
 @media (max-width: 859px) {
   .tach { display: none; }
+  /* under the color picker, and the same shape */
+  .race-flags {
+    position: absolute;
+    z-index: 2;
+    top: calc(1.25rem + 44px + 15px);
+    right: var(--gutter);
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--black);
+    box-shadow: 0 0 0 5px var(--paint);
+    transition: box-shadow 0.5s;
+  }
+  .race-flags svg { width: 38px; height: 30px; }
+  .race__tools button { padding: 0 0.5rem; }
   .hero { min-height: 0; padding-bottom: 2.5rem; }
   .hero__copy { margin-top: clamp(80px, 14svh, 125px); }
   .hero__name { font-size: 15.4vw; margin-right: -0.02em; }

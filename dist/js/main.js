@@ -165,7 +165,14 @@
     settle = setTimeout(function () { needle(1); }, 850);
   }
   needle(1);
-  tach.addEventListener('click', rev);
+
+  // The dial (or the flags, on phones) starts a race. js/race/ loads on demand.
+  function race() {
+    var ready = import('./race/main.js');
+    setTimeout(function () { ready.then(function (r) { r.open(); }); }, calm ? 0 : 450);
+  }
+  tach.addEventListener('click', function () { rev(); race(); });
+  $('.race-flags').addEventListener('click', race);
   setTimeout(rev, 400);                // start-up sweep, once
 
   function drawHero() {
