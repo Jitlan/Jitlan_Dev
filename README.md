@@ -43,6 +43,12 @@ dist/
 - **Site history:** add a line to `.laps` in the footer with each new version.
 - With `prefers-reduced-motion`, nothing animates and the ticker becomes a scrollable list.
 
+- **Inner pages:** `about/`, `notes/`, `projects/` and `404.html` are plain HTML sharing `css/pages.css`.
+  To add a note, copy an existing one, then update its `<head>` (title, description, canonical, `og:` tags,
+  structured data), the list in `notes/index.html` and `sitemap.xml`.
+
+[`resume-garage/`](resume-garage/) is a separate, local-only app. The deploy publishes `dist/` and nothing else.
+
 ## Local development
 
 ```sh
