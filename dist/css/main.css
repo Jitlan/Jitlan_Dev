@@ -546,6 +546,8 @@ ul, ol { list-style: none; }
 .laps li:last-child { font-weight: 600; }
 .laps time { flex: none; }
 .track .links { margin-top: clamp(2.5rem, 6vw, 5rem); }
+.track__more { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: 1.5rem; font-weight: 600; }
+.track__more a { display: grid; place-items: center; min-height: 44px; }
 .track__legal { margin-top: 2rem; font-size: 1rem; }
 
 /* --- The race (js/race/) ------------------------------------------------- */

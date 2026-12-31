@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Notes on AI Engineering | Jordan Liebling</title>
+  <meta name="description" content="Practical notes on AI engineering by Jordan Liebling: moving teams to Claude, AI code review, test planning, MCP registries and a glossary with cars in it.">
+  <meta name="author" content="Jordan Liebling">
+  <meta name="theme-color" content="#23a455">
+  <link rel="canonical" href="https://jordanliebling.dev/notes/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Notes">
+  <meta property="og:description" content="Practical notes on AI engineering by Jordan Liebling: moving teams to Claude, AI code review, test planning, MCP registries and a glossary with cars in it.">
+  <meta property="og:url" content="https://jordanliebling.dev/notes/">
+  <meta property="og:site_name" content="Jordan Liebling">
+  <meta property="og:image" content="https://jordanliebling.dev/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jordan Liebling, Senior AI Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/jpeg" href="/assets/24836388.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <!-- The paint and theme picked on the home page carry over -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        root.setAttribute('data-theme', theme);
+        var paint = localStorage.getItem('paint');
+        if (/^(rubystone|riviera|speed|mint|signal)$/.test(paint)) root.setAttribute('data-paint', paint);
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "Notes on AI engineering",
+        "url": "https://jordanliebling.dev/notes/",
+        "author": {
+          "@type": "Person",
+          "@id": "https://jordanliebling.dev/#person",
+          "name": "Jordan Liebling",
+          "url": "https://jordanliebling.dev/",
+          "jobTitle": "Senior AI Engineer"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Jordan Liebling",
+            "item": "https://jordanliebling.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Notes",
+            "item": "https://jordanliebling.dev/notes/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="page-top">
+    <nav class="bar__links page-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/notes/" aria-current="page">Notes</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#track">Contact</a>
+    </nav>
+    <h1 class="section-title">Notes</h1>
+    <p class="page-intro">Short, practical write-ups on getting AI tools to work for a whole team.</p>
+  </header>
+  <main class="page-body">
+    <ul class="page-list page-list--big">
+      <li><a href="/notes/copilot-to-claude/">Switching a dev team from Copilot to Claude</a><p>How to move a development team from GitHub Copilot to Claude: run a fair comparison, share the setup in git, teach it in person and measure what changes.</p></li>
+      <li><a href="/notes/ai-code-review/">AI code review that people trust</a><p>A practical setup for AI code review: written standards in review.md, a local check with Claude before the pull request, and a second review agent in the cloud.</p></li>
+      <li><a href="/notes/ai-test-planning/">Test planning with AI, from ticket to Playwright</a><p>How QA teams can use AI for test planning: draft from the ticket and the code, explore by hand, then lock in the results with Playwright or Selenium scripts.</p></li>
+      <li><a href="/notes/mcp-registry/">Why your company needs an MCP registry</a><p>An MCP registry is a vetted list of MCP servers your team can connect AI tools to. What to record for each server, how to review one and how to keep it current.</p></li>
+      <li><a href="/notes/ai-glossary/">AI engineering, explained with cars</a><p>Plain-English definitions of AI engineering terms, from agent harness and MCP to RAG, reranking and evals. Each one comes with a car to help it stick.</p></li>
+    </ul>
+  </main>
+  <footer class="page-foot">
+    <p><strong>Jordan Liebling</strong> is a senior AI engineer and developer advocate.</p>
+    <nav class="links" aria-label="Contact links">
+      <a href="https://github.com/Jitlan" target="_blank" rel="noopener me">GitHub</a>
+      <a href="https://www.linkedin.com/in/jordan-liebling-480763120/" target="_blank" rel="noopener me">LinkedIn</a>
+      <a href="/">Back to the home page</a>
+    </nav>
+  </footer>
+</body>
+</html>

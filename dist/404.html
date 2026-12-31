@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Page not found | Jordan Liebling</title>
+  <meta name="description" content="That page does not exist.">
+  <meta name="author" content="Jordan Liebling">
+  <meta name="theme-color" content="#23a455">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/jpeg" href="/assets/24836388.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <!-- The paint and theme picked on the home page carry over -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        root.setAttribute('data-theme', theme);
+        var paint = localStorage.getItem('paint');
+        if (/^(rubystone|riviera|speed|mint|signal)$/.test(paint)) root.setAttribute('data-paint', paint);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="page-top">
+    <nav class="bar__links page-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/notes/">Notes</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#track">Contact</a>
+    </nav>
+    <h1 class="section-title">You went off track</h1>
+    <p class="page-intro">There is no page here. Just gravel.</p>
+  </header>
+  <main class="page-body">
+    <ul class="page-list page-list--big">
+      <li><a href="/">Back to the start line</a></li>
+      <li><a href="/notes/">Read the notes</a></li>
+      <li><a href="/about/">About Jordan</a></li>
+    </ul>
+  </main>
+  <footer class="page-foot">
+    <p><strong>Jordan Liebling</strong> is a senior AI engineer and developer advocate.</p>
+    <nav class="links" aria-label="Contact links">
+      <a href="https://github.com/Jitlan" target="_blank" rel="noopener me">GitHub</a>
+      <a href="https://www.linkedin.com/in/jordan-liebling-480763120/" target="_blank" rel="noopener me">LinkedIn</a>
+      <a href="/">Back to the home page</a>
+    </nav>
+  </footer>
+</body>
+</html>

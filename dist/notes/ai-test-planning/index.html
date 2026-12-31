@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AI Test Planning for QA: From Ticket to Playwright | Jordan Liebling</title>
+  <meta name="description" content="How QA teams can use AI for test planning: draft from the ticket and the code, explore by hand, then lock in the results with Playwright or Selenium scripts.">
+  <meta name="author" content="Jordan Liebling">
+  <meta name="theme-color" content="#23a455">
+  <link rel="canonical" href="https://jordanliebling.dev/notes/ai-test-planning/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Test planning with AI, from ticket to Playwright">
+  <meta property="og:description" content="How QA teams can use AI for test planning: draft from the ticket and the code, explore by hand, then lock in the results with Playwright or Selenium scripts.">
+  <meta property="og:url" content="https://jordanliebling.dev/notes/ai-test-planning/">
+  <meta property="og:site_name" content="Jordan Liebling">
+  <meta property="og:image" content="https://jordanliebling.dev/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jordan Liebling, Senior AI Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/jpeg" href="/assets/24836388.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <!-- The paint and theme picked on the home page carry over -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        root.setAttribute('data-theme', theme);
+        var paint = localStorage.getItem('paint');
+        if (/^(rubystone|riviera|speed|mint|signal)$/.test(paint)) root.setAttribute('data-paint', paint);
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Test planning with AI, from ticket to Playwright",
+        "description": "How QA teams can use AI for test planning: draft from the ticket and the code, explore by hand, then lock in the results with Playwright or Selenium scripts.",
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31",
+        "image": "https://jordanliebling.dev/assets/og-image.png",
+        "mainEntityOfPage": "https://jordanliebling.dev/notes/ai-test-planning/",
+        "author": {
+          "@type": "Person",
+          "@id": "https://jordanliebling.dev/#person",
+          "name": "Jordan Liebling",
+          "url": "https://jordanliebling.dev/",
+          "jobTitle": "Senior AI Engineer"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Jordan Liebling",
+            "item": "https://jordanliebling.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Notes",
+            "item": "https://jordanliebling.dev/notes/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Test planning with AI, from ticket to Playwright",
+            "item": "https://jordanliebling.dev/notes/ai-test-planning/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="page-top">
+    <nav class="bar__links page-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/notes/">Notes</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#track">Contact</a>
+    </nav>
+    <h1 class="section-title">Test planning with AI, from ticket to Playwright</h1>
+    <p class="page-intro">Bringing AI into our QA process reduced the time we spend planning tests. This is the workflow, and where people stay in charge.</p>
+  </header>
+  <main class="page-body">
+    <article class="prose">
+    <h2>1. Give it the ticket and the code</h2>
+    <p>A test plan drafted from the ticket alone repeats the acceptance criteria back to you. Add the change itself and the model can see the branches, the error paths and the screens that share the same component.</p>
+    <h2>2. Ask for risks before cases</h2>
+    <p>Start with "what could break, and who would notice?" and get a ranked list. Agree on that list, then ask for test cases. It is much quicker to correct ten risks than to prune eighty cases.</p>
+    <h2>3. Drive manual testing with it</h2>
+    <p>Exploratory testing is still a human skill. AI is a good navigator for it: it suggests the next odd input, tracks what has been covered and writes up the steps to reproduce while you keep looking.</p>
+    <h2>4. Validate with scripts</h2>
+    <p>Once a path matters, turn it into a Playwright or Selenium script. Two rules keep these honest:</p>
+    <ul>
+      <li><strong>See it fail first.</strong> A test that has never failed has not proved anything yet. Break the feature and check that the test notices.</li>
+      <li><strong>Find things the way people do.</strong> Select by role and label, not by a chain of CSS classes, so the test survives a redesign.</li>
+    </ul>
+    <h2>5. Start when the sprint starts</h2>
+    <p>The part I am building now is a test planner that gets to work when a sprint begins, or when something is added to it. QA then opens the ticket to a draft instead of a blank page. It is a draft on purpose, because the tester decides what is worth testing.</p>
+    <p class="page-date">By <a href="/about/">Jordan Liebling</a>, <time datetime="2026-12-31">December 31, 2026</time></p>
+    </article>
+    <aside class="page-next" aria-label="Read next">
+      <h2>Read next</h2>
+      <ul class="page-list">
+        <li><a href="/notes/ai-code-review/">AI code review that people trust</a></li>
+        <li><a href="/notes/ai-glossary/">AI engineering, explained with cars</a></li>
+      </ul>
+    </aside>
+  </main>
+  <footer class="page-foot">
+    <p><strong>Jordan Liebling</strong> is a senior AI engineer and developer advocate.</p>
+    <nav class="links" aria-label="Contact links">
+      <a href="https://github.com/Jitlan" target="_blank" rel="noopener me">GitHub</a>
+      <a href="https://www.linkedin.com/in/jordan-liebling-480763120/" target="_blank" rel="noopener me">LinkedIn</a>
+      <a href="/">Back to the home page</a>
+    </nav>
+  </footer>
+</body>
+</html>

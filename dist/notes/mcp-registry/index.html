@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>What Is an MCP Registry, and Why Your Company Needs One | Jordan Liebling</title>
+  <meta name="description" content="An MCP registry is a vetted list of MCP servers your team can connect AI tools to. What to record for each server, how to review one and how to keep it current.">
+  <meta name="author" content="Jordan Liebling">
+  <meta name="theme-color" content="#23a455">
+  <link rel="canonical" href="https://jordanliebling.dev/notes/mcp-registry/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why your company needs an MCP registry">
+  <meta property="og:description" content="An MCP registry is a vetted list of MCP servers your team can connect AI tools to. What to record for each server, how to review one and how to keep it current.">
+  <meta property="og:url" content="https://jordanliebling.dev/notes/mcp-registry/">
+  <meta property="og:site_name" content="Jordan Liebling">
+  <meta property="og:image" content="https://jordanliebling.dev/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jordan Liebling, Senior AI Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/jpeg" href="/assets/24836388.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <!-- The paint and theme picked on the home page carry over -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        root.setAttribute('data-theme', theme);
+        var paint = localStorage.getItem('paint');
+        if (/^(rubystone|riviera|speed|mint|signal)$/.test(paint)) root.setAttribute('data-paint', paint);
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Why your company needs an MCP registry",
+        "description": "An MCP registry is a vetted list of MCP servers your team can connect AI tools to. What to record for each server, how to review one and how to keep it current.",
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31",
+        "image": "https://jordanliebling.dev/assets/og-image.png",
+        "mainEntityOfPage": "https://jordanliebling.dev/notes/mcp-registry/",
+        "author": {
+          "@type": "Person",
+          "@id": "https://jordanliebling.dev/#person",
+          "name": "Jordan Liebling",
+          "url": "https://jordanliebling.dev/",
+          "jobTitle": "Senior AI Engineer"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Jordan Liebling",
+            "item": "https://jordanliebling.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Notes",
+            "item": "https://jordanliebling.dev/notes/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Why your company needs an MCP registry",
+            "item": "https://jordanliebling.dev/notes/mcp-registry/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="page-top">
+    <nav class="bar__links page-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/notes/">Notes</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#track">Contact</a>
+    </nav>
+    <h1 class="section-title">Why your company needs an MCP registry</h1>
+    <p class="page-intro">MCP makes it easy to connect AI to your tools. A registry makes it easy to know which connections are safe.</p>
+  </header>
+  <main class="page-body">
+    <article class="prose">
+    <h2>First, what is MCP?</h2>
+    <p>The Model Context Protocol is an open standard for connecting AI applications to outside tools and data. An MCP server offers a set of tools, such as "search tickets" or "read this table". Any app that speaks MCP can then use them, so you build the connection once.</p>
+    <h2>So what is an MCP registry?</h2>
+    <p>It is the list of MCP servers your organization has checked and is happy for people to use. It can start as a page in a git repository. What matters is that it answers one question quickly: can I connect to this?</p>
+    <h2>What to record for each server</h2>
+    <ul>
+      <li><strong>What it is for,</strong> in one sentence a non-developer could follow.</li>
+      <li><strong>What it can touch.</strong> Separate the tools that read from the ones that write or delete.</li>
+      <li><strong>How it signs in.</strong> Prefer each person's own access over one shared key.</li>
+      <li><strong>Who owns it,</strong> by name or team, and when it was last reviewed.</li>
+      <li><strong>The exact version or address,</strong> so everyone gets the one that was checked.</li>
+    </ul>
+    <h2>How to review one</h2>
+    <p>Treat a server like any other dependency with access to your data. Read its tool descriptions, because the model reads them as well. Consider what happens when a tool returns text written by a stranger, since that text can carry instructions aimed at the model. A server that reads outside content and can also send data out deserves the closest look.</p>
+    <h2>Keep it short</h2>
+    <p>A long list is hard to trust. Ten servers with owners beat a hundred links. Remove what nobody uses, and make asking for a new one easy enough that people do not go around you.</p>
+    <p class="page-date">By <a href="/about/">Jordan Liebling</a>, <time datetime="2026-12-31">December 31, 2026</time></p>
+    </article>
+    <aside class="page-next" aria-label="Read next">
+      <h2>Read next</h2>
+      <ul class="page-list">
+        <li><a href="/notes/copilot-to-claude/">Switching a dev team from Copilot to Claude</a></li>
+        <li><a href="/notes/ai-glossary/">AI engineering, explained with cars</a></li>
+      </ul>
+    </aside>
+  </main>
+  <footer class="page-foot">
+    <p><strong>Jordan Liebling</strong> is a senior AI engineer and developer advocate.</p>
+    <nav class="links" aria-label="Contact links">
+      <a href="https://github.com/Jitlan" target="_blank" rel="noopener me">GitHub</a>
+      <a href="https://www.linkedin.com/in/jordan-liebling-480763120/" target="_blank" rel="noopener me">LinkedIn</a>
+      <a href="/">Back to the home page</a>
+    </nav>
+  </footer>
+</body>
+</html>

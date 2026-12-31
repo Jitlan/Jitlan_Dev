@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Switching a Dev Team from GitHub Copilot to Claude | Jordan Liebling</title>
+  <meta name="description" content="How to move a development team from GitHub Copilot to Claude: run a fair comparison, share the setup in git, teach it in person and measure what changes.">
+  <meta name="author" content="Jordan Liebling">
+  <meta name="theme-color" content="#23a455">
+  <link rel="canonical" href="https://jordanliebling.dev/notes/copilot-to-claude/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Switching a dev team from Copilot to Claude">
+  <meta property="og:description" content="How to move a development team from GitHub Copilot to Claude: run a fair comparison, share the setup in git, teach it in person and measure what changes.">
+  <meta property="og:url" content="https://jordanliebling.dev/notes/copilot-to-claude/">
+  <meta property="og:site_name" content="Jordan Liebling">
+  <meta property="og:image" content="https://jordanliebling.dev/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jordan Liebling, Senior AI Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/jpeg" href="/assets/24836388.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <!-- The paint and theme picked on the home page carry over -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        root.setAttribute('data-theme', theme);
+        var paint = localStorage.getItem('paint');
+        if (/^(rubystone|riviera|speed|mint|signal)$/.test(paint)) root.setAttribute('data-paint', paint);
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Switching a dev team from Copilot to Claude",
+        "description": "How to move a development team from GitHub Copilot to Claude: run a fair comparison, share the setup in git, teach it in person and measure what changes.",
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31",
+        "image": "https://jordanliebling.dev/assets/og-image.png",
+        "mainEntityOfPage": "https://jordanliebling.dev/notes/copilot-to-claude/",
+        "author": {
+          "@type": "Person",
+          "@id": "https://jordanliebling.dev/#person",
+          "name": "Jordan Liebling",
+          "url": "https://jordanliebling.dev/",
+          "jobTitle": "Senior AI Engineer"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Jordan Liebling",
+            "item": "https://jordanliebling.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Notes",
+            "item": "https://jordanliebling.dev/notes/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Switching a dev team from Copilot to Claude",
+            "item": "https://jordanliebling.dev/notes/copilot-to-claude/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="page-top">
+    <nav class="bar__links page-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/notes/">Notes</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#track">Contact</a>
+    </nav>
+    <h1 class="section-title">Switching a dev team from Copilot to Claude</h1>
+    <p class="page-intro">I initiated this switch where I work. The tool is the easy half. Here is how I would plan the other half.</p>
+  </header>
+  <main class="page-body">
+    <article class="prose">
+    <h2>Compare on your own work</h2>
+    <p>Public benchmarks will not tell you how a tool behaves in your codebase. Pick a handful of real tasks: a bug with a known fix, a small feature, a test file nobody wants to write, and a question about code its author has forgotten. Give both tools the same tasks, then look at three things.</p>
+    <ul>
+      <li><strong>How much of the result survived review.</strong> Lines generated is not a useful number.</li>
+      <li><strong>How much steering it took.</strong> Count the corrections, not just the minutes.</li>
+      <li><strong>Which models people could use.</strong> Room to pick the right model for the job was a big part of our choice.</li>
+    </ul>
+    <h2>Share the setup, not just the license</h2>
+    <p>A new tool with no context makes everyone start from zero. Put the shared knowledge where the whole team gets it:</p>
+    <ul>
+      <li>A <code>CLAUDE.md</code> in each repository, with the commands, conventions and traps a new teammate would ask about.</li>
+      <li>Skills for the jobs people repeat, such as reviewing a change or using the component library.</li>
+      <li>Plugins to bundle those skills and send them out. A plugin marketplace can be an ordinary git repository, so improving a skill for everyone is a commit.</li>
+    </ul>
+    <h2>Teach it in person</h2>
+    <p>People rarely change how they work because of an announcement. Sit with someone, use their ticket, and let them drive. One-on-one coaching finds the real blockers, group sessions spread the good tricks, and an open exchange of ideas keeps both going after launch week.</p>
+    <h2>Decide the rules early</h2>
+    <p>Agree on what data can go in, which tools an agent can run without asking, and who owns the output. The last one is short: whoever opens the pull request owns the code, however it was written.</p>
+    <h2>Watch usage, then ask why</h2>
+    <p>Usage numbers show who has stopped, not why. Treat a drop as a reason to have a conversation. The answer is often a missing permission or one bad first experience, and both can be fixed.</p>
+    <p class="page-date">By <a href="/about/">Jordan Liebling</a>, <time datetime="2026-12-31">December 31, 2026</time></p>
+    </article>
+    <aside class="page-next" aria-label="Read next">
+      <h2>Read next</h2>
+      <ul class="page-list">
+        <li><a href="/notes/ai-code-review/">AI code review that people trust</a></li>
+        <li><a href="/notes/mcp-registry/">Why your company needs an MCP registry</a></li>
+      </ul>
+    </aside>
+  </main>
+  <footer class="page-foot">
+    <p><strong>Jordan Liebling</strong> is a senior AI engineer and developer advocate.</p>
+    <nav class="links" aria-label="Contact links">
+      <a href="https://github.com/Jitlan" target="_blank" rel="noopener me">GitHub</a>
+      <a href="https://www.linkedin.com/in/jordan-liebling-480763120/" target="_blank" rel="noopener me">LinkedIn</a>
+      <a href="/">Back to the home page</a>
+    </nav>
+  </footer>
+</body>
+</html>

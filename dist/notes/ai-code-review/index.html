@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>How to Set Up AI Code Review with Claude and review.md | Jordan Liebling</title>
+  <meta name="description" content="A practical setup for AI code review: written standards in review.md, a local check with Claude before the pull request, and a second review agent in the cloud.">
+  <meta name="author" content="Jordan Liebling">
+  <meta name="theme-color" content="#23a455">
+  <link rel="canonical" href="https://jordanliebling.dev/notes/ai-code-review/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI code review that people trust">
+  <meta property="og:description" content="A practical setup for AI code review: written standards in review.md, a local check with Claude before the pull request, and a second review agent in the cloud.">
+  <meta property="og:url" content="https://jordanliebling.dev/notes/ai-code-review/">
+  <meta property="og:site_name" content="Jordan Liebling">
+  <meta property="og:image" content="https://jordanliebling.dev/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jordan Liebling, Senior AI Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/jpeg" href="/assets/24836388.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <!-- The paint and theme picked on the home page carry over -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        root.setAttribute('data-theme', theme);
+        var paint = localStorage.getItem('paint');
+        if (/^(rubystone|riviera|speed|mint|signal)$/.test(paint)) root.setAttribute('data-paint', paint);
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "AI code review that people trust",
+        "description": "A practical setup for AI code review: written standards in review.md, a local check with Claude before the pull request, and a second review agent in the cloud.",
+        "datePublished": "2026-12-31",
+        "dateModified": "2026-12-31",
+        "image": "https://jordanliebling.dev/assets/og-image.png",
+        "mainEntityOfPage": "https://jordanliebling.dev/notes/ai-code-review/",
+        "author": {
+          "@type": "Person",
+          "@id": "https://jordanliebling.dev/#person",
+          "name": "Jordan Liebling",
+          "url": "https://jordanliebling.dev/",
+          "jobTitle": "Senior AI Engineer"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Jordan Liebling",
+            "item": "https://jordanliebling.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Notes",
+            "item": "https://jordanliebling.dev/notes/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "AI code review that people trust",
+            "item": "https://jordanliebling.dev/notes/ai-code-review/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="page-top">
+    <nav class="bar__links page-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/notes/">Notes</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#track">Contact</a>
+    </nav>
+    <h1 class="section-title">AI code review that people trust</h1>
+    <p class="page-intro">An AI reviewer is only as good as the standards you give it. Write those down first and the rest gets much easier.</p>
+  </header>
+  <main class="page-body">
+    <article class="prose">
+    <h2>Start with review.md</h2>
+    <p>Most teams have review standards. They are just spread across a few senior people's heads. Put them in one file in the repository, <code>review.md</code>, so people and agents read the same rules. For each rule, say what to look for, why it matters and how serious it is.</p>
+    <pre><code>## Must fix
+    - Queries built from user input without parameters.
+    - A public endpoint with no authorization check.
+    
+    ## Should fix
+    - New logic with no test that would fail without it.
+    
+    ## Leave alone
+    - Formatting. The linter owns it.</code></pre>
+    <p>That last section earns its place. A reviewer that comments on everything gets muted, whether it is a person or a model.</p>
+    <h2>Review twice, in two places</h2>
+    <ol>
+      <li><strong>Locally, before the pull request.</strong> A code review skill lets Claude check the change against <code>review.md</code> while the author still has it fresh. Fixes here cost the least.</li>
+      <li><strong>In the cloud, on the pull request.</strong> A review agent checks again with fresh context. It did not write the code, so it has no attachment to it.</li>
+    </ol>
+    <h2>Ask for evidence</h2>
+    <p>Tell the reviewer that each finding needs a file, a line and a concrete way for it to go wrong. "This may cause issues" is not a finding. "An empty list here divides by zero" is. If it cannot describe the failure, it should drop the comment.</p>
+    <h2>Keep a person on the merge button</h2>
+    <p>AI review handles the repeatable checks. People still decide whether the change should exist, whether the design will hold and whether the trade-off is worth it. The goal is to give them more time for those questions.</p>
+    <h2>Tune it like any other code</h2>
+    <p>When the reviewer raises a false alarm or misses something real, change <code>review.md</code> in the same week. It lives in git, so the standards get reviewed too.</p>
+    <p class="page-date">By <a href="/about/">Jordan Liebling</a>, <time datetime="2026-12-31">December 31, 2026</time></p>
+    </article>
+    <aside class="page-next" aria-label="Read next">
+      <h2>Read next</h2>
+      <ul class="page-list">
+        <li><a href="/notes/ai-test-planning/">Test planning with AI, from ticket to Playwright</a></li>
+        <li><a href="/notes/copilot-to-claude/">Switching a dev team from Copilot to Claude</a></li>
+      </ul>
+    </aside>
+  </main>
+  <footer class="page-foot">
+    <p><strong>Jordan Liebling</strong> is a senior AI engineer and developer advocate.</p>
+    <nav class="links" aria-label="Contact links">
+      <a href="https://github.com/Jitlan" target="_blank" rel="noopener me">GitHub</a>
+      <a href="https://www.linkedin.com/in/jordan-liebling-480763120/" target="_blank" rel="noopener me">LinkedIn</a>
+      <a href="/">Back to the home page</a>
+    </nav>
+  </footer>
+</body>
+</html>

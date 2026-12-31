@@ -1,0 +1,83 @@
+/* Inner pages: about, notes, projects, 404. Loaded after main.css. */
+
+.page-top {
+  --check: clamp(18px, 3vw, 40px);
+  padding: calc(var(--check) * 2 + 1.25rem) var(--gutter) clamp(2.5rem, 5vw, 5rem);
+  background:
+    conic-gradient(#000 25%, #fff 0 50%, #000 0 75%, #fff 0) 0 0 / calc(var(--check) * 2) calc(var(--check) * 2) repeat-x,
+    var(--paint);
+  color: var(--on-paint);
+}
+.page-nav { width: fit-content; max-width: 100%; }
+.page-nav [aria-current] { text-decoration: underline; text-decoration-thickness: 0.18em; }
+.page-top .section-title { margin-top: clamp(2.5rem, 6vw, 5.5rem); max-width: 17ch; overflow-wrap: break-word; }
+.page-intro { margin-top: 1.5rem; max-width: 38ch; font-size: clamp(1.25rem, 2vw, 1.8rem); line-height: 1.35; font-weight: 500; }
+
+.page-body { padding: clamp(3rem, 6vw, 6rem) var(--gutter); }
+
+.prose > * { max-width: 64ch; }
+.prose > * + * { margin-top: 1.1em; }
+.prose h2, .page-next h2 {
+  width: fit-content;
+  padding: 0.22em 0.35em 0.14em;
+  font-family: var(--display);
+  font-variation-settings: 'wdth' 130;
+  font-weight: 850;
+  font-size: clamp(1.35rem, 2.6vw, 2.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  background: var(--riviera);
+  color: var(--black);
+}
+.prose h2:nth-of-type(4n + 2) { background: var(--speed); }
+.prose h2:nth-of-type(4n + 3) { background: var(--mint); }
+.prose h2:nth-of-type(4n) { background: var(--needle); }
+.prose * + h2 { margin-top: 1.7em; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose ul { list-style: square; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: 0.55em; }
+.prose pre { padding: 1.1rem 1.25rem; background: #000; color: #fff; overflow-x: auto; font-size: 1rem; line-height: 1.55; }
+[data-theme="dark"] .prose pre { background: #1c1c1c; }
+.prose code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.9em; }
+.prose kbd { padding: 0 0.4em; font: inherit; font-weight: 600; border: 2px solid currentColor; }
+.prose .page-date { margin-top: 3em; }
+
+.page-next { margin-top: clamp(3rem, 6vw, 5rem); }
+.page-next h2 { background: none; color: inherit; padding-left: 0; }
+.page-list li { padding: 1rem 0; border-top: 3px solid var(--ink); }
+.page-list a { font-weight: 600; font-size: clamp(1.15rem, 1.9vw, 1.6rem); line-height: 1.25; }
+.page-list p { margin-top: 0.4rem; max-width: 64ch; }
+.page-list--big li { padding: clamp(1.25rem, 2.5vw, 2.25rem) 0; }
+.page-list--big a {
+  font-family: var(--display);
+  font-variation-settings: 'wdth' 125;
+  font-weight: 850;
+  font-size: clamp(1.45rem, 3.1vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.glossary { display: grid; gap: 0 clamp(2rem, 6vw, 6rem); }
+.glossary > div { padding: 1.4rem 0 1.8rem; border-top: 3px solid var(--ink); scroll-margin-top: 1rem; }
+.glossary > div:target { box-shadow: inset 0 10px 0 var(--needle); padding-top: 2rem; }
+.glossary dt {
+  font-family: var(--display);
+  font-variation-settings: 'wdth' 130;
+  font-weight: 850;
+  font-size: clamp(1.4rem, 2.5vw, 2.3rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.glossary dd { margin-top: 0.7rem; max-width: 52ch; }
+.glossary .glossary__car { font-size: 1.2em; line-height: 1.35; font-weight: 600; }
+
+.page-shot { height: auto; width: min(100%, 900px); margin-bottom: clamp(2.5rem, 5vw, 4.5rem); border: 4px solid var(--ink); border-radius: 14px; }
+
+.page-foot { padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter); background: var(--paint); color: var(--on-paint); }
+.page-foot p { margin-bottom: 1.5rem; font-size: clamp(1.15rem, 1.7vw, 1.5rem); }
+
+@media (min-width: 860px) { .glossary { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 859px) { .page-nav a { padding: 0 0.5rem; } }
+@media (max-width: 359px) { .page-nav a { padding: 0 0.3rem; font-size: 0.9rem; } }

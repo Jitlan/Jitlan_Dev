@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AI Engineering Glossary, Explained with Cars | Jordan Liebling</title>
+  <meta name="description" content="Plain-English definitions of AI engineering terms, from agent harness and MCP to RAG, reranking and evals. Each one comes with a car to help it stick.">
+  <meta name="author" content="Jordan Liebling">
+  <meta name="theme-color" content="#23a455">
+  <link rel="canonical" href="https://jordanliebling.dev/notes/ai-glossary/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI engineering, explained with cars">
+  <meta property="og:description" content="Plain-English definitions of AI engineering terms, from agent harness and MCP to RAG, reranking and evals. Each one comes with a car to help it stick.">
+  <meta property="og:url" content="https://jordanliebling.dev/notes/ai-glossary/">
+  <meta property="og:site_name" content="Jordan Liebling">
+  <meta property="og:image" content="https://jordanliebling.dev/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jordan Liebling, Senior AI Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/jpeg" href="/assets/24836388.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <!-- The paint and theme picked on the home page carry over -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        root.setAttribute('data-theme', theme);
+        var paint = localStorage.getItem('paint');
+        if (/^(rubystone|riviera|speed|mint|signal)$/.test(paint)) root.setAttribute('data-paint', paint);
+      } catch (e) {}
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "DefinedTermSet",
+        "@id": "https://jordanliebling.dev/notes/ai-glossary/#terms",
+        "name": "AI engineering, explained with cars",
+        "description": "Plain-English definitions of AI engineering terms, from agent harness and MCP to RAG, reranking and evals. Each one comes with a car to help it stick.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://jordanliebling.dev/#person",
+          "name": "Jordan Liebling",
+          "url": "https://jordanliebling.dev/",
+          "jobTitle": "Senior AI Engineer"
+        },
+        "hasDefinedTerm": [
+          {
+            "@type": "DefinedTerm",
+            "name": "AI model",
+            "description": "A trained system that turns input into output. A large language model predicts text one token at a time.",
+            "url": "https://jordanliebling.dev/notes/ai-glossary/#ai-model"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Agent harness",
+            "description": "The code around a model that gives it tools, context, permissions and limits, and runs the loop until the job is done.",
+            "url": "https://jordanliebling.dev/notes/ai-glossary/#agent-harness"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Token",
+            "description": "The small chunk of text a model reads and writes, often part of a word. Usage and cost are counted in tokens.",
+            "url": "https://jordanliebling.dev/notes/ai-glossary/#token"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Context window",
+            "description": "The most text a model can consider at once, including your instructions, the files and its own replies.",
+            "url": "https://jordanliebling.dev/notes/ai-glossary/#context-window"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Prompt",
+            "description": "The instructions and material you give a model.",
+            "url": "https://jordanliebling.dev/notes/ai-glossary/#prompt"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "RAG",
+            "description": "Retrieval-augmented generation: find the relevant documents first, then give them to the model with the question.",
+            "url": "https://jordanliebling.dev/notes/ai-glossary/#rag"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Chunking",
+            "description": "Splitting documents into pieces small enough to search and use well.",
+            "url": "https://jordanliebling.dev/notes/ai-glossary/#chunking"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Embedding",
+            "description": "A list of numbers that represents meaning, so software can compare how related two pieces of text are.",
+            "url": "https://jordanliebling.dev/notes/ai-glossary/#embedding"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Semantic search",
+            "description": "Search by meaning instead of exact words, usually by comparing embeddings.",
+            "url": "https://jordanliebling.dev/notes/ai-glossary/#semantic-search"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Reranking",
+            "description": "A second, more careful pass that sorts search results by how well they answer the question.",
+            "url": "https://jordanliebling.dev/notes/ai-glossary/#reranking"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "MCP server",
+            "description": "A program that offers tools or data to AI apps through the Model Context Protocol.",
+            "url": "https://jordanliebling.dev/notes/ai-glossary/#mcp-server"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Skill",
+            "description": "A packaged set of instructions an agent loads only when a task needs it.",
+            "url": "https://jordanliebling.dev/notes/ai-glossary/#skill"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Agent team",
+            "description": "Several agents working on parts of a task at the same time, with someone coordinating them.",
+            "url": "https://jordanliebling.dev/notes/ai-glossary/#agent-team"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Eval",
+            "description": "A repeatable test of how well an AI system does its job, so you can tell whether a change helped.",
+            "url": "https://jordanliebling.dev/notes/ai-glossary/#eval"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Retry strategy",
+            "description": "Rules for handling a failed or malformed response: when to try again, how long to wait and when to stop.",
+            "url": "https://jordanliebling.dev/notes/ai-glossary/#retry-strategy"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Token budget",
+            "description": "A limit on how much a feature or an agent can spend, so costs stay predictable.",
+            "url": "https://jordanliebling.dev/notes/ai-glossary/#token-budget"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Hallucination",
+            "description": "Output that sounds right but is false or made up.",
+            "url": "https://jordanliebling.dev/notes/ai-glossary/#hallucination"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Fine-tuning",
+            "description": "Further training of a model on your own examples. Better prompts and context are often enough.",
+            "url": "https://jordanliebling.dev/notes/ai-glossary/#fine-tuning"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Jordan Liebling",
+            "item": "https://jordanliebling.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Notes",
+            "item": "https://jordanliebling.dev/notes/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "AI engineering, explained with cars",
+            "item": "https://jordanliebling.dev/notes/ai-glossary/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="page-top">
+    <nav class="bar__links page-nav" aria-label="Site">
+      <a href="/">Home</a>
+      <a href="/about/">About</a>
+      <a href="/notes/">Notes</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#track">Contact</a>
+    </nav>
+    <h1 class="section-title">AI engineering, explained with cars</h1>
+    <p class="page-intro">18 terms you will hear in any AI conversation. Each gets a car first and a proper definition second.</p>
+  </header>
+  <main class="page-body">
+    <dl class="glossary">
+      <div id="ai-model">
+        <dt>AI model</dt>
+        <dd class="glossary__car">The engine. It makes the power, but on its own it sits on a stand and goes nowhere.</dd>
+        <dd>A trained system that turns input into output. A large language model predicts text one token at a time.</dd>
+      </div>
+      <div id="agent-harness">
+        <dt>Agent harness</dt>
+        <dd class="glossary__car">The rest of the car. Same engine, different chassis, very different lap time.</dd>
+        <dd>The code around a model that gives it tools, context, permissions and limits, and runs the loop until the job is done.</dd>
+      </div>
+      <div id="token">
+        <dt>Token</dt>
+        <dd class="glossary__car">Fuel, metered by the drop.</dd>
+        <dd>The small chunk of text a model reads and writes, often part of a word. Usage and cost are counted in tokens.</dd>
+      </div>
+      <div id="context-window">
+        <dt>Context window</dt>
+        <dd class="glossary__car">The luggage space. Pack badly and the thing you need is under everything else.</dd>
+        <dd>The most text a model can consider at once, including your instructions, the files and its own replies.</dd>
+      </div>
+      <div id="prompt">
+        <dt>Prompt</dt>
+        <dd class="glossary__car">Directions from the passenger seat. "Left at the lights" beats "somewhere nice".</dd>
+        <dd>The instructions and material you give a model.</dd>
+      </div>
+      <div id="rag">
+        <dt>RAG</dt>
+        <dd class="glossary__car">Pace notes. The co-driver reads out the next corner, not the whole map.</dd>
+        <dd>Retrieval-augmented generation: find the relevant documents first, then give them to the model with the question.</dd>
+      </div>
+      <div id="chunking">
+        <dt>Chunking</dt>
+        <dd class="glossary__car">Cutting the map into pages that still make sense by themselves.</dd>
+        <dd>Splitting documents into pieces small enough to search and use well.</dd>
+      </div>
+      <div id="embedding">
+        <dt>Embedding</dt>
+        <dd class="glossary__car">A parking spot. Things that mean similar things are parked close together.</dd>
+        <dd>A list of numbers that represents meaning, so software can compare how related two pieces of text are.</dd>
+      </div>
+      <div id="semantic-search">
+        <dt>Semantic search</dt>
+        <dd class="glossary__car">Asking for "the fast little red one" and being shown the right car.</dd>
+        <dd>Search by meaning instead of exact words, usually by comparing embeddings.</dd>
+      </div>
+      <div id="reranking">
+        <dt>Reranking</dt>
+        <dd class="glossary__car">Qualifying. Plenty of cars turn up, and this sets the grid.</dd>
+        <dd>A second, more careful pass that sorts search results by how well they answer the question.</dd>
+      </div>
+      <div id="mcp-server">
+        <dt>MCP server</dt>
+        <dd class="glossary__car">A standard tow hitch. Build it once and any trailer fits.</dd>
+        <dd>A program that offers tools or data to AI apps through the Model Context Protocol.</dd>
+      </div>
+      <div id="skill">
+        <dt>Skill</dt>
+        <dd class="glossary__car">The workshop manual, pulled off the shelf when that job comes in.</dd>
+        <dd>A packaged set of instructions an agent loads only when a task needs it.</dd>
+      </div>
+      <div id="agent-team">
+        <dt>Agent team</dt>
+        <dd class="glossary__car">The pit crew. Everyone has one job, and nobody stands in front of the car.</dd>
+        <dd>Several agents working on parts of a task at the same time, with someone coordinating them.</dd>
+      </div>
+      <div id="eval">
+        <dt>Eval</dt>
+        <dd class="glossary__car">The stopwatch. It does not care how fast it felt.</dd>
+        <dd>A repeatable test of how well an AI system does its job, so you can tell whether a change helped.</dd>
+      </div>
+      <div id="retry-strategy">
+        <dt>Retry strategy</dt>
+        <dd class="glossary__car">What you do after a stall. Do not just turn the key forty times.</dd>
+        <dd>Rules for handling a failed or malformed response: when to try again, how long to wait and when to stop.</dd>
+      </div>
+      <div id="token-budget">
+        <dt>Token budget</dt>
+        <dd class="glossary__car">Fuel strategy. The plan is to finish the race.</dd>
+        <dd>A limit on how much a feature or an agent can spend, so costs stay predictable.</dd>
+      </div>
+      <div id="hallucination">
+        <dt>Hallucination</dt>
+        <dd class="glossary__car">The GPS confidently sending you across a bridge that was never built.</dd>
+        <dd>Output that sounds right but is false or made up.</dd>
+      </div>
+      <div id="fine-tuning">
+        <dt>Fine-tuning</dt>
+        <dd class="glossary__car">An engine tune for one track. Try better tires first.</dd>
+        <dd>Further training of a model on your own examples. Better prompts and context are often enough.</dd>
+      </div>
+    </dl>
+    <aside class="page-next" aria-label="Read next">
+      <h2>Read next</h2>
+      <ul class="page-list">
+        <li><a href="/notes/mcp-registry/">Why your company needs an MCP registry</a></li>
+        <li><a href="/notes/ai-code-review/">AI code review that people trust</a></li>
+      </ul>
+    </aside>
+  </main>
+  <footer class="page-foot">
+    <p><strong>Jordan Liebling</strong> is a senior AI engineer and developer advocate.</p>
+    <nav class="links" aria-label="Contact links">
+      <a href="https://github.com/Jitlan" target="_blank" rel="noopener me">GitHub</a>
+      <a href="https://www.linkedin.com/in/jordan-liebling-480763120/" target="_blank" rel="noopener me">LinkedIn</a>
+      <a href="/">Back to the home page</a>
+    </nav>
+  </footer>
+</body>
+</html>
