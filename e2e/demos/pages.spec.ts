@@ -48,3 +48,10 @@ test("inner pages keep the paint and theme picked on the home page", async ({ pa
   expect(await page.locator(".page-top").evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgb(255, 203, 5)");
   expect(await page.locator("body").evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgb(0, 0, 0)");
 });
+
+test("code samples are not indented by the page's own markup", async ({ page }) => {
+  for (const path of ["/notes/ai-code-review/", "/projects/sysmon/"]) {
+    await page.goto(path);
+    expect(await page.locator("pre").first().textContent()).not.toMatch(/^[ \t]+\S/m);
+  }
+});

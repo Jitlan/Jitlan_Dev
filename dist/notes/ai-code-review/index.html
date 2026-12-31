@@ -101,14 +101,14 @@
     <h2>Start with review.md</h2>
     <p>Most teams have review standards. They are just spread across a few senior people's heads. Put them in one file in the repository, <code>review.md</code>, so people and agents read the same rules. For each rule, say what to look for, why it matters and how serious it is.</p>
     <pre><code>## Must fix
-    - Queries built from user input without parameters.
-    - A public endpoint with no authorization check.
-    
-    ## Should fix
-    - New logic with no test that would fail without it.
-    
-    ## Leave alone
-    - Formatting. The linter owns it.</code></pre>
+- Queries built from user input without parameters.
+- A public endpoint with no authorization check.
+
+## Should fix
+- New logic with no test that would fail without it.
+
+## Leave alone
+- Formatting. The linter owns it.</code></pre>
     <p>That last section earns its place. A reviewer that comments on everything gets muted, whether it is a person or a model.</p>
     <h2>Review twice, in two places</h2>
     <ol>
