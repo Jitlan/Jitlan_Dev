@@ -47,8 +47,6 @@ dist/
   To add a note, copy an existing one, then update its `<head>` (title, description, canonical, `og:` tags,
   structured data), the list in `notes/index.html` and `sitemap.xml`.
 
-[`resume-garage/`](resume-garage/) is a separate, local-only app. The deploy publishes `dist/` and nothing else.
-
 ## Local development
 
 ```sh

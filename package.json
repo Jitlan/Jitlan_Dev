@@ -15,8 +15,6 @@
   "author": "Jordan Liebling",
   "license": "ISC",
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.25.0",
-    "express": "^4.16.4",
-    "zod": "^4.6.7"
+    "express": "^4.16.4"
   }
 }
