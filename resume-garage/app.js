@@ -3,7 +3,7 @@
   'use strict';
 
   var G = window.Garage, KEY = 'resume-garage';
-  var state = null, current = null, tab = 'bullets', query = '', editing = null, past = [];
+  var state = null, current = null, tab = 'bullets', query = '', editing = null, past = [], order = 'match', rating = false;
   var $ = function (s) { return document.querySelector(s); };
 
   /* --- small helpers ------------------------------------------------------ */
@@ -124,7 +124,7 @@
       h('div', { 'class': 'row' },
         h('button', { type: 'button', 'class': 'is-main', onclick: start(G.blank) }, 'Start my resume'),
         h('button', { type: 'button', onclick: start(G.sample) }, 'Try it with an example')),
-      h('p', { 'class': 'quiet' }, 'Everything stays in this browser. Nothing is uploaded.'));
+      h('p', { 'class': 'quiet' }, 'Everything is saved in this browser. Nothing leaves your computer unless you ask Claude to rate your bullets.'));
   }
 
   function chips(words) {
@@ -141,12 +141,21 @@
       if (!state.roles.length) out.append(h('p', { 'class': 'quiet' }, 'Add a job under "My details" first. Bullets belong to a job.'));
     }
     fill();
-    return h('div', null, search, v.post.trim() && h('p', { 'class': 'quiet' }, 'Sorted by how many words each bullet shares with the job post.'), out);
+    var sort = h('select', { 'data-k': 'order', onchange: function () { order = sort.value; fill(); } },
+      h('option', { value: 'match' }, v.post.trim() ? 'Closest to the job post' : 'Order added'),
+      h('option', { value: 'star' }, 'Best STAR score'),
+      h('option', { value: 'fix' }, 'Needs the most work'));
+    sort.value = order;
+    return h('div', null, search, starBar(), h('label', { 'class': 'sort' }, 'Sort by ', sort), out);
   }
   function roleBank(r, v, found, q) {
     var all = G.bank(state, r.id), picks = v.picks[r.id];
     var shown = all.filter(function (b) { return !q || (b.text + ' ' + b.tags.join(' ')).toLowerCase().indexOf(q) >= 0; });
-    if (v.post.trim()) shown = shown.map(function (b, i) { return [b, i]; }).sort(function (x, y) { return found[y[0].id].score - found[x[0].id].score || x[1] - y[1]; }).map(function (x) { return x[0]; });
+    function rank(b) {      // highest first; unrated bullets go last when sorting by rating
+      var s = G.starScore(b);
+      return order === 'match' ? found[b.id].score : s === null ? -99 : order === 'star' ? s : -s;
+    }
+    shown = shown.map(function (b, i) { return [b, i]; }).sort(function (x, y) { return rank(y[0]) - rank(x[0]) || x[1] - y[1]; }).map(function (x) { return x[0]; });
     var box = h('textarea', { rows: 2, 'data-k': 'add' + r.id, 'aria-label': 'New bullets for ' + (r.title || r.company || 'this job'), placeholder: 'Add bullets, one per line. End with #tags if you like.' });
     return h('section', { 'class': 'bank' },
       h('h2', null, [r.title, r.company].filter(Boolean).join(', ') || 'Untitled role'),
@@ -154,8 +163,10 @@
       h('form', {
         'class': 'bank__add', onsubmit: function (e) {
           e.preventDefault();
-          if (!box.value.trim()) return box.focus();
-          var added = change(function () { return G.addBullets(state, r.id, box.value); });
+          var text = box.value;
+          if (!text.trim()) return box.focus();
+          box.value = '';
+          var added = change(function () { return G.addBullets(state, r.id, text); });
           toast('Added ' + plural(added.length, 'bullet') + ' to the bank.', true);
         }
       }, box, h('button', { type: 'submit' }, 'Add')),
@@ -173,6 +184,7 @@
         if (!next.text) return box.focus();
         editing = null;
         change(function () { b.text = next.text; b.tags = next.tags; });
+        if (/\[[^\]]+\]/.test(next.text)) toast('Saved, but there is still a blank in [brackets] to fill in.');
       };
       return h('li', { 'class': 'is-editing' }, h('form', { onsubmit: done }, box, h('div', { 'class': 'row' },
         h('button', { type: 'submit', 'class': 'is-main' }, 'Save'),
@@ -189,10 +201,76 @@
         }),
         h('span', null, b.text)),
       chips(matched),
+      starCard(b),
       h('div', { 'class': 'bank__tools' },
         b.tags.map(function (t) { return h('button', { type: 'button', 'class': 'tag', onclick: function () { query = '#' + t; render(); } }, '#' + t); }),
-        h('button', { type: 'button', 'class': 'link', 'aria-label': 'Edit: ' + b.text, onclick: function () { editing = b.id; render(); $('[data-k="edit' + b.id + '"]').focus(); } }, 'Edit'),
+        h('button', { type: 'button', 'class': 'link', 'aria-label': 'Edit: ' + b.text, onclick: function () { edit(b); } }, 'Edit'),
         h('button', { type: 'button', 'class': 'link', 'aria-label': 'Delete: ' + b.text, onclick: function () { change(function () { G.removeBullet(state, b.id); }); toast('Bullet deleted from every version.', true); } }, 'Delete')));
+  }
+
+  function edit(b, text) {
+    editing = b.id;
+    render();
+    var box = $('[data-k="edit' + b.id + '"]');
+    if (text) box.value = text + b.tags.map(function (t) { return ' #' + t; }).join('');
+    box.focus();
+    var blank = /\[[^\]]+\]/.exec(box.value);     // land on the first thing to fill in
+    if (blank) box.setSelectionRange(blank.index, blank.index + blank[0].length);
+  }
+
+  /* --- STAR ratings, from Claude by way of star-server.js ------------------- */
+  var BATCH = 25;
+  function unrated() { return state.bullets.filter(function (b) { return G.starScore(b) === null && b.text.length <= 1000; }); }
+  function starBar() {
+    var n = unrated().length;
+    if (location.protocol === 'file:') return h('p', { 'class': 'starbar quiet' }, 'To rate bullets with Claude, run "npm start" and open localhost:8081/resume-garage/. The README has the steps.');
+    if (!state.bullets.length) return null;
+    return h('div', { 'class': 'starbar' },
+      h('button', { type: 'button', 'class': 'is-main', 'data-k': 'rate', disabled: rating || !n, onclick: rateAll },
+        rating ? 'Claude is reading\u2026' : n ? 'Rate ' + plural(n, 'bullet') + ' with STAR' : 'Every bullet is rated'),
+      n > 0 && h('p', { 'class': 'quiet' }, 'Sends the bullets and job titles to Claude. Your name, contact details and employers are left out, unless a bullet mentions them.'));
+  }
+  function rateAll() {
+    var todo = unrated().map(function (b) { return { id: b.id, text: b.text, role: G.byId(state.roles, b.role).title.slice(0, 200) }; });
+    var done = 0, failed = '';
+    rating = true;
+    render();
+    function next() {
+      var batch = todo.splice(0, BATCH);
+      if (!batch.length) return;
+      return fetch('api/star', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ bullets: batch.map(function (b) { return { role: b.role, text: b.text }; }) })
+      }).then(function (r) {
+        return r.json().catch(function () { throw new Error('The local server gave an answer this page cannot read. Restart it with "npm start".'); }).then(function (body) {
+          if (!r.ok) throw new Error(body.error || 'Rating failed.');
+          change(function () {
+            batch.forEach(function (b, i) { if (G.setStar(G.byId(state.bullets, b.id), b.text, body.ratings[i])) done++; });
+          });
+          return next();
+        });
+      }, function () { throw new Error('The local server is not running. Start it with "npm start".'); });
+    }
+    next().catch(function (e) { failed = e.message; }).then(function () {
+      rating = false;
+      render();
+      toast(failed ? (done ? 'Rated ' + plural(done, 'bullet') + ', then stopped. ' : '') + failed : 'Rated ' + plural(done, 'bullet') + '.');
+    });
+  }
+  function starBadge(b) {
+    var score = G.starScore(b);
+    if (score === null) return null;
+    return h('p', { 'class': 'star' },
+      h('strong', null, score + '/10'),
+      ['situation', 'task', 'action', 'result'].map(function (p) {
+        return h('span', { 'class': 'star__part is-' + b.star[p], title: p[0].toUpperCase() + p.slice(1) + ': ' + b.star[p] }, h('span', { 'aria-hidden': 'true' }, p[0].toUpperCase()), h('span', { 'class': 'sr' }, p + ' ' + b.star[p] + ', '));
+      }));
+  }
+  function starCard(b) {
+    if (G.starScore(b) === null) return null;
+    return h('div', { 'class': 'starcard' }, starBadge(b), h('p', null, b.star.tip),
+      b.star.rewrite && h('details', null, h('summary', null, 'See a rewrite'), h('p', null, b.star.rewrite),
+        h('button', { type: 'button', 'aria-label': 'Edit this rewrite of: ' + b.text, onclick: function () { edit(b, b.star.rewrite); } }, 'Edit and use it')));
   }
 
   function details() {
@@ -301,7 +379,7 @@
   function openSwap(roleId, bulletId) {
     var v = version(), picks = v.picks[roleId], found = G.matches(state, v.post), dialog = $('.swapper');
     var spare = G.bank(state, roleId).filter(function (b) { return picks.indexOf(b.id) < 0; })
-      .sort(function (a, b) { return found[b.id].score - found[a.id].score; });
+      .sort(function (a, b) { return found[b.id].score - found[a.id].score || G.starScore(b) - G.starScore(a); });   // then the better written one
     function finish(fn, fresh) {
       dialog.close();
       change(fn);
@@ -320,7 +398,7 @@
         h('button', { type: 'button', disabled: at === picks.length - 1, onclick: function () { finish(function () { G.move(picks, at, 1); }, bulletId); } }, 'Move down'),
         h('button', { type: 'button', onclick: function () { finish(function () { picks.splice(at, 1); }); toast('Taken off this version. It is still in the bank.', true); } }, 'Take off')),
       spare.length ? h('ul', null, spare.map(function (b) {
-        return h('li', null, h('button', { type: 'button', 'class': 'swapper__pick', onclick: function () { put(b); } }, b.text, chips(found[b.id].words)));
+        return h('li', null, h('button', { type: 'button', 'class': 'swapper__pick', onclick: function () { put(b); } }, b.text, chips(found[b.id].words), starBadge(b)));
       })) : h('p', { 'class': 'quiet' }, 'Every bullet you have for this job is already on the page.'),
       h('form', {
         'class': 'bank__add', onsubmit: function (e) {
@@ -386,10 +464,16 @@
   document.querySelectorAll('.flip button').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.show); window.scrollTo(0, 0); }); });
 
   function render() {
-    var active = document.activeElement && document.activeElement.dataset.k;
+    var old = document.activeElement, active = old && old.dataset.k, drafts = [];
+    // a rating can arrive while you type, so half-written bullets are carried across
+    document.querySelectorAll('.bench textarea[data-k^="add"], .bench textarea[data-k^="edit"]').forEach(function (t) { drafts.push([t.dataset.k, t.value]); });
+    var caret = old && old.tagName === 'TEXTAREA' ? [old.selectionStart, old.selectionEnd] : null;
     renderTop(); renderBench(); renderPaper();
+    drafts.forEach(function (d) { var t = $('[data-k="' + d[0] + '"]'); if (t) t.value = d[1]; });
     var again = active && document.querySelector('[data-k="' + active + '"]');
-    if (again) again.focus({ preventScroll: true });
+    if (!again) return;
+    again.focus({ preventScroll: true });
+    if (caret) again.setSelectionRange(caret[0], caret[1]);
   }
   window.addEventListener('resize', fit);
   // another tab saved: take its copy, so two tabs never overwrite each other

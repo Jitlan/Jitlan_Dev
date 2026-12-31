@@ -40,6 +40,8 @@
       return str(b.text).trim() && s.roles.some(function (r) { return r.id === b.role; });
     }).map(function (b) {
       var out = { id: uid(b.id), role: b.role, text: str(b.text).trim(), tags: (Array.isArray(b.tags) ? b.tags : []).map(str).filter(Boolean) };
+      var star = cleanStar(b.star, out.text);
+      if (star) out.star = star;
       roleOf[out.id] = out.role;
       return out;
     });
@@ -55,6 +57,26 @@
     s.versions[0].name = 'Generic';
     s.roles.forEach(function (r) { if (!s.versions[0].picks[r.id]) s.versions[0].picks[r.id] = []; });
     return s;
+  }
+
+  /* --- STAR ratings: the model judges four parts, this turns them into a score out of 10 ---
+     On a one-line bullet, what you did and what changed matter most. */
+  var PARTS = [['situation', 1], ['task', 1], ['action', 4], ['result', 4]], LEVEL = { missing: 0, hinted: 0.5, clear: 1 };
+  function cleanStar(s, text) {
+    if (!s || typeof s !== 'object' || !PARTS.every(function (p) { return Object.prototype.hasOwnProperty.call(LEVEL, s[p[0]]); })) return null;
+    if (s.of !== undefined && s.of !== text) return null;    // the bullet was edited since
+    return { of: text, situation: s.situation, task: s.task, action: s.action, result: s.result, tip: str(s.tip), rewrite: str(s.rewrite) };
+  }
+  function starScore(bullet) {
+    var s = bullet.star;
+    if (!s || s.of !== bullet.text) return null;
+    return PARTS.reduce(function (sum, p) { return sum + p[1] * LEVEL[s[p[0]]]; }, 0);
+  }
+  function setStar(bullet, text, rating) {
+    if (!bullet || bullet.text !== text) return false;       // deleted or edited while Claude was reading
+    var star = cleanStar(rating, text);
+    if (star) bullet.star = star;
+    return !!star;
   }
 
   function byId(items, key) { return items.filter(function (x) { return x.id === key; })[0]; }
@@ -234,6 +256,6 @@
   root.Garage = {
     blank: blank, sample: sample, normalize: normalize, byId: byId, bank: bank, addVersion: addVersion, addRole: addRole, removeRole: removeRole,
     parseBullet: parseBullet, addBullets: addBullets, removeBullet: removeBullet, swap: swap, move: move, matches: matches, pickBest: pickBest,
-    resolve: resolve, toText: toText, id: id
+    resolve: resolve, toText: toText, id: id, starScore: starScore, setStar: setStar
   };
 })(this);

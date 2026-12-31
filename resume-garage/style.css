@@ -53,8 +53,11 @@ main { flex: 1; display: grid; grid-template-columns: minmax(360px, 1fr) minmax(
 .tabs button:focus-visible { outline-offset: -5px; }
 input:not([type="checkbox"]), textarea { width: 100%; padding: 0.55rem 0.7rem; border: 2px solid #7d888e; border-radius: 6px; background: #fff; }
 textarea { resize: vertical; display: block; }
+select { font: inherit; min-height: 40px; padding: 0.3rem 0.6rem; border: 2px solid #7d888e; border-radius: 6px; background: #fff; color: inherit; }
 ::placeholder { color: #697379; opacity: 1; }
-[type="search"] + .quiet { margin-top: 0.6rem; }
+.starbar { margin: 0.9rem 0; }
+.starbar .quiet { margin-top: 0.45rem; }
+.sort { font-weight: 600; }
 
 .welcome { padding: clamp(1rem, 4vw, 3rem) 0.5rem; max-width: 32rem; }
 .welcome h2 { font-size: clamp(1.8rem, 3.2vw, 2.7rem); font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
@@ -79,6 +82,20 @@ textarea { resize: vertical; display: block; }
 .bank__tools .tag:hover { color: var(--ink); }
 .chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.45rem 0 0 1.9rem; }
 .chips > span:not(.sr) { padding: 0 0.45rem; background: var(--tape); font-size: 0.88rem; font-weight: 600; }
+
+.star { display: flex; align-items: center; gap: 4px; }
+.star strong { margin-right: 0.4rem; font-size: 1.08rem; font-variant-numeric: tabular-nums; }
+/* full, half and empty, like a fuel gauge */
+.star__part { width: 26px; height: 26px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 4px; background: #fff; font-size: 0.88rem; font-weight: 700; line-height: 1; }
+.star__part.is-clear { background: var(--peg); color: #fff; }
+.star__part.is-hinted { background: linear-gradient(to top, #9ccac6 50%, #fff 50%); }
+.star__part.is-missing { border-style: dashed; color: var(--soft); }
+.starcard { margin: 0.6rem 0 0.3rem 1.9rem; }
+.starcard > p + p, .starcard details { margin-top: 0.35rem; }
+.starcard summary { width: fit-content; min-height: 32px; font-weight: 600; cursor: pointer; }
+.starcard details p { padding: 0.5rem 0.7rem; border-left: 5px solid var(--peg); background: var(--steel); }
+.starcard details button { margin: 0.5rem 0; }
+.swapper__pick .star { margin-top: 0.5rem; }
 
 .details > * + * { margin-top: 1rem; }
 .details .head, .details > h2 { margin-top: 2rem; }

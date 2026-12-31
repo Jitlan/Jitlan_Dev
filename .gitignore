@@ -3,3 +3,5 @@ node_modules/
 tools/
 test-results/
 playwright-report/
+.env
+.env.*
